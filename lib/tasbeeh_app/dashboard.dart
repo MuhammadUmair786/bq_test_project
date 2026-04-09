@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 
 import 'add_tasbeeh.dart';
@@ -28,6 +30,7 @@ class _TasbeehDashboardState extends State<TasbeehDashboard> {
 
   @override
   Widget build(BuildContext context) {
+    log("rebuild");
     return Scaffold(
       appBar: AppBar(title: const Text("My Tasbeehs")),
       body: ListView.builder(

@@ -56,11 +56,11 @@ class _UserListScreenState extends State<UserListScreen> {
   }
 
   // Function to Delete a User
-  void _deleteUser(String id) {
-    setState(() {
-      _users.removeWhere((user) => user.id == id);
-    });
-  }
+  // void _deleteUser(String id) {
+  //   setState(() {
+  //     _users.removeWhere((user) => user.id == id);
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {

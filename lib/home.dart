@@ -6,7 +6,9 @@ import 'package:bq_test_project/test.dart';
 import 'package:bq_test_project/user_list_screen.dart';
 import 'package:flutter/material.dart';
 
+import 'smart_home_provider/home_screen.dart';
 import 'tasbeeh_app/dashboard.dart';
+import 'tasbeeh_provider/dashboard.dart';
 
 /// This is very first screen.
 /// Okay
@@ -119,6 +121,36 @@ class HomeScreen extends StatelessWidget {
                 },
                 child: Text(
                   "Tasbeeh SCreen",
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+              ),
+
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          const TasbeehDashboardWithProviderScreen(),
+                    ),
+                  );
+                },
+                child: Text(
+                  "Tasbeeh With Providers",
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SmartHomeScreen(),
+                    ),
+                  );
+                },
+                child: Text(
+                  "Smart Home",
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ),
