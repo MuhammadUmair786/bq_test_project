@@ -22,10 +22,7 @@
 
 
 
-
-![alt text](image.png)
-
-![alt text](image-1.png)
-
-![alt text](image-2.png)
-
+1. make-up class
+2. Project discussion
+3. Student selection
+4. github

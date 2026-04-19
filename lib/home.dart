@@ -1,3 +1,4 @@
+import 'package:bq_test_project/flutter_builder_example.dart';
 import 'package:bq_test_project/life_cycle_demo.dart';
 import 'package:bq_test_project/product_gallery_screen.dart';
 import 'package:bq_test_project/registration_form.dart';
@@ -6,6 +7,9 @@ import 'package:bq_test_project/test.dart';
 import 'package:bq_test_project/user_list_screen.dart';
 import 'package:flutter/material.dart';
 
+import 'api_integration/api_inetgration_screen.dart';
+import 'local_storage/get_storage.dart';
+import 'local_storage/shared_preference.dart';
 import 'smart_home_provider/home_screen.dart';
 import 'tasbeeh_app/dashboard.dart';
 import 'tasbeeh_provider/dashboard.dart';
@@ -151,6 +155,65 @@ class HomeScreen extends StatelessWidget {
                 },
                 child: Text(
                   "Smart Home",
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+              ),
+
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const FlutterBuilderExample(),
+                    ),
+                  );
+                },
+                child: Text(
+                  "Builders",
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ApiIntegrationScreen(),
+                    ),
+                  );
+                },
+                child: Text(
+                  "API Integration Example",
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+              ),
+
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SharedPrefsDemo(),
+                    ),
+                  );
+                },
+                child: Text(
+                  "Shared Preferences Example",
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+              ),
+
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const GetStorageDemo(),
+                    ),
+                  );
+                },
+                child: Text(
+                  "Get Storage Example",
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ),
