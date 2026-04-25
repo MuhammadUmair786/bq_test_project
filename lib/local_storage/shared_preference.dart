@@ -25,7 +25,7 @@ class _SharedPrefsDemoState extends State<SharedPrefsDemo> {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       // If 'user_name' doesn't exist, it returns null
-      _savedName = prefs.getString('user_name') ?? "No data saved yet";
+      _savedName = prefs.getString('user_name') ?? "No data found";
     });
   }
 
