@@ -5,6 +5,7 @@ import 'package:bq_test_project/registration_form.dart';
 import 'package:bq_test_project/setting_screen.dart';
 import 'package:bq_test_project/test.dart';
 import 'package:bq_test_project/user_list_screen.dart';
+import 'package:bq_test_project/validation_form_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'api_integration/api_inetgration_screen.dart';
@@ -19,205 +20,123 @@ import 'tasbeeh_provider/dashboard.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  void _navigate(BuildContext context, Widget screen) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => screen),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final buttons = <({String label, Color color, Widget screen})>[
+      (
+        label: 'Product Gallery',
+        color: Colors.indigo,
+        screen: const ProductGallery(),
+      ),
+      (
+        label: 'Registration Form',
+        color: Colors.teal,
+        screen: const RegistrationForm(),
+      ),
+      (
+        label: 'Validation Form',
+        color: Colors.deepPurple,
+        screen: const ValidationFormScreen(),
+      ),
+      (
+        label: 'User List',
+        color: Colors.blue,
+        screen: const UserListScreen(),
+      ),
+      (
+        label: 'Lifecycle Demo',
+        color: Colors.orange,
+        screen: const LifecycleDemo(),
+      ),
+      (
+        label: 'Settings',
+        color: Colors.blueGrey,
+        screen: const SettingsScreen(),
+      ),
+      (
+        label: 'Test Screen',
+        color: Colors.cyan,
+        screen: const TestScreen(),
+      ),
+      (
+        label: 'Tasbeeh Screen',
+        color: Colors.green,
+        screen: const TasbeehDashboard(),
+      ),
+      (
+        label: 'Tasbeeh With Providers',
+        color: Colors.lightGreen,
+        screen: const TasbeehDashboardWithProviderScreen(),
+      ),
+      (
+        label: 'Smart Home',
+        color: Colors.amber.shade800,
+        screen: const SmartHomeScreen(),
+      ),
+      (
+        label: 'Builders',
+        color: Colors.pink,
+        screen: const FlutterBuilderExample(),
+      ),
+      (
+        label: 'API Integration',
+        color: Colors.deepOrange,
+        screen: const ApiIntegrationScreen(),
+      ),
+      (
+        label: 'Shared Preferences',
+        color: Colors.brown,
+        screen: const SharedPrefsDemo(),
+      ),
+      (
+        label: 'Get Storage',
+        color: Colors.purple,
+        screen: const GetStorageDemo(),
+      ),
+    ];
+
     return Scaffold(
-      appBar: AppBar(title: Text("Home Screen")),
-      body: Center(
+      appBar: AppBar(title: const Text('Home Screen')),
+      body: SafeArea(
         child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 20,
-            children: [
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ProductGallery(),
+          padding: const EdgeInsets.all(20),
+          child: Center(
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final item in buttons)
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: item.color,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 14,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
-                  );
-                },
-                child: Text(
-                  "Go to Product Gallery",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const RegistrationForm(),
+                    onPressed: () => _navigate(context, item.screen),
+                    child: Text(
+                      item.label,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  );
-                },
-                child: Text(
-                  "Go to Registration Form",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const UserListScreen(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Go to User List",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const LifecycleDemo(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Go to Lifecycle Demo",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const SettingsScreen(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Settings",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const TestScreen()),
-                  );
-                },
-                child: Text(
-                  "Test SCreen",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const TasbeehDashboard(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Tasbeeh SCreen",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          const TasbeehDashboardWithProviderScreen(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Tasbeeh With Providers",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const SmartHomeScreen(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Smart Home",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const FlutterBuilderExample(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Builders",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ApiIntegrationScreen(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "API Integration Example",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const SharedPrefsDemo(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Shared Preferences Example",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const GetStorageDemo(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Get Storage Example",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-              ),
-            ],
+                  ),
+              ],
+            ),
           ),
         ),
       ),

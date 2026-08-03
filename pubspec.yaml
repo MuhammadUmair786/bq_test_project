@@ -34,10 +34,10 @@ dependencies:
   provider: ^6.1.5+1
 
   # ── Firebase core ──────────────────────────────
-  firebase_core: ^2.27.0
-  firebase_auth: ^4.19.0
-  cloud_firestore: ^4.17.0
-  firebase_storage: ^11.7.0
+  firebase_core: ^4.7.0
+  firebase_auth:
+  cloud_firestore:
+  firebase_storage:
 
   # ── File picking ───────────────────────────────
   file_picker: ^8.0.3

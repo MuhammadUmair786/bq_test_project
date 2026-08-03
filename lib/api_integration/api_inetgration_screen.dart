@@ -33,6 +33,8 @@ class _ApiIntegrationScreenState extends State<ApiIntegrationScreen> {
         // We must decode the String response body into a Dart List/Map
         final List<dynamic> decodedData = jsonDecode(response.body);
 
+        log("Fetched ${response.body}");
+
         setState(() {
           // Let's just take the first 10 posts so the screen isn't too long
           _posts = decodedData.take(10).toList();
