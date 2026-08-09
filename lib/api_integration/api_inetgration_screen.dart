@@ -79,6 +79,8 @@ class _ApiIntegrationScreenState extends State<ApiIntegrationScreen> {
         log("✅ POST Request Successful!");
         log("Server answered with: ${response.body}");
 
+        _posts.add(jsonDecode(response.body)); // Add the new post to our list
+
         // Show a success message to the user
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
