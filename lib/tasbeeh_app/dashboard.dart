@@ -13,9 +13,9 @@ class TasbeehDashboard extends StatefulWidget {
   State<TasbeehDashboard> createState() => _TasbeehDashboardState();
 }
 
-final List<Tasbeeh> tasbeehList = [];
-
 class _TasbeehDashboardState extends State<TasbeehDashboard> {
+  final List<Tasbeeh> tasbeehList = [];
+
   // Function to navigate and WAIT for the new item
   void _navigateToAddScreen() async {
     final Tasbeeh? newItem = await Navigator.push(

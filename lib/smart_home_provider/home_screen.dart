@@ -12,7 +12,7 @@ class SmartHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // This watches the WHOLE provider. If ANYTHING changes, this whole screen rebuilds.
-    final security = context.watch<SecurityProvider>();
+    final SecurityProvider security = context.watch<SecurityProvider>();
 
     log("❌ LOG: [Home Screen] Entire Build Method Triggered!");
 

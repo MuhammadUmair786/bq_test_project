@@ -51,7 +51,7 @@ class ControlPanel extends StatelessWidget {
                         // Using the instance from the builder instead of context.read
                         securityValue.toggleAlarm();
 
-                        context.read<SecurityProvider>().toggleAlarm();
+                        // context.read<SecurityProvider>().toggleAlarm();
                       },
                       child: Text(
                         securityValue.isAlarmArmed

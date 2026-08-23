@@ -1,138 +1,104 @@
-# Firebase Flutter Demo
-**Complete coverage of:** Auth · Firestore CRUD · Storage · Real-time Streams
+# Firebase Event Management (Student Reference)
+
+Video: https://www.youtube.com/watch?v=LFlE8yV7lJY
+
+This folder is a **simple** Firebase example for students.
+It shows:
+
+- Firebase Authentication (sign up + login)
+- Cloud Firestore (users + events)
+- StreamBuilder (live updates)
+
+UI is kept minimal on purpose.
 
 ---
 
-## Project Structure
+## Files (name = purpose + Firebase feature)
 
-```
-lib/
-├── main.dart                          # Firebase.initializeApp + MultiProvider
-├── firebase_options.dart              # ← REPLACE with FlutterFire CLI output
-│
-├── models/
-│   └── note_model.dart               # Firestore doc model (toMap / fromDoc)
-│
-├── services/
-│   ├── auth_service.dart             # signIn, signUp, signOut, updateProfile…
-│   ├── firestore_service.dart        # addDoc, getDocs, updateDoc, deleteDoc, stream
-│   └── storage_service.dart         # uploadBytesResumable, getDownloadURL, listAll
-│
-├── screens/
-│   ├── auth_wrapper.dart             # StreamBuilder on authStateChanges → routes
-│   ├── login_screen.dart             # signInWithEmailAndPassword
-│   ├── signup_screen.dart            # createUserWithEmailAndPassword
-│   ├── home_screen.dart              # BottomNavigationBar (4 tabs)
-│   ├── firestore_crud_screen.dart    # Add / Read / Update / Delete docs
-│   ├── firestore_stream_screen.dart  # Live StreamBuilder on .snapshots()
-│   ├── storage_screen.dart           # Upload + progress + listAll + getURL + delete
-│   └── profile_screen.dart          # User object + updateProfile + signOut
-│
-└── widgets/
-    └── firebase_badge.dart           # Reusable label widget
-```
+| File | What it does |
+|------|----------------|
+| `user_model_firestore.dart` | Simple user model for Firestore `users` collection |
+| `event_model_firestore.dart` | Simple event model for Firestore `events` collection |
+| `auth_login_firebase_auth.dart` | Login screen + Firebase Auth login code |
+| `auth_signup_firebase_auth.dart` | Sign-up screen + Firebase Auth create account + save user in Firestore |
+| `events_home_firestore_streambuilder.dart` | Events screen + Firestore create/join + StreamBuilder list |
+
+There are **no separate services / repositories**.
+Models are simple. Auth and Firestore calls are written in the same screen files.
 
 ---
 
-## Setup (Step by Step)
+## App Flow (very simple)
 
-### 1. Create Firebase project
-Go to https://console.firebase.google.com → New project
+1. From the main app Home screen, tap **Firebase Events**.
+2. Home button checks Firebase Auth:
+   - If **logged in** → open Events home
+   - If **not logged in** → open Login
+3. On **Sign Up**:
+   - Firebase Auth creates the account (email + password)
+   - App also saves a document in Firestore `users/{uid}`
+4. On **Login**:
+   - Firebase Auth signs the user in
+   - Then opens Events home
+5. On the **Events** screen:
+   - User can create an event
+   - Event is saved in Firestore `events` collection
+   - `joinedUserIds` is a list of user uids inside the event document
+   - Creator is added to `joinedUserIds` automatically
+6. User can **Join** an event:
+   - App updates that event and adds current uid into `joinedUserIds`
+7. Three tabs:
+   - **All** → every event
+   - **Created** → events created by current user
+   - **Joined** → events where current uid is inside `joinedUserIds`
+8. Lists update live using **StreamBuilder** + Firestore `.snapshots()`.
 
-### 2. Enable services in Firebase console
-- **Authentication** → Sign-in method → Enable Email/Password
-- **Firestore Database** → Create database → Start in test mode
-- **Storage** → Get started → Start in test mode
+---
 
-### 3. Add your app (Android)
-- Firebase console → Project settings → Add app → Android
-- Package name: `com.example.firebase_flutter_demo`
-- Download `google-services.json` → place in `android/app/`
+## Firestore Data Shape
 
-### 4. Add your app (iOS)
-- Firebase console → Project settings → Add app → iOS
-- Bundle ID: `com.example.firebaseFlutterDemo`
-- Download `GoogleService-Info.plist` → place in `ios/Runner/`
+### Collection: `users`
 
-### 5. Generate firebase_options.dart (recommended)
-```bash
-dart pub global activate flutterfire_cli
-firebase login
-flutterfire configure
-```
-This overwrites `lib/firebase_options.dart` with real keys.
-
-### 6. android/build.gradle
-```groovy
-dependencies {
-  classpath 'com.google.gms:google-services:4.4.1'
-}
-```
-
-### 7. android/app/build.gradle
-```groovy
-apply plugin: 'com.google.gms.google-services'
-
-android {
-  defaultConfig {
-    minSdk 21        // Firebase requires min SDK 21
-  }
-}
+```text
+users/{uid}
+  uid: string
+  email: string
+  name: string
 ```
 
-### 8. Run
-```bash
-flutter pub get
-flutter run
+### Collection: `events`
+
+```text
+events/{eventId}
+  title: string
+  description: string
+  createdByUid: string
+  createdByEmail: string
+  joinedUserIds: [uid1, uid2, ...]   // list of joined users
+  createdAt: string (ISO date)
 ```
 
 ---
 
-## Firestore Security Rules (production)
-```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /notes/{noteId} {
-      // Only the owner can read/write their own notes
-      allow read, write: if request.auth != null
-                         && request.auth.uid == resource.data.userId;
-      allow create: if request.auth != null
-                    && request.auth.uid == request.resource.data.userId;
-    }
-  }
-}
-```
+## Where StreamBuilder is used
 
-## Storage Security Rules (production)
-```
-rules_version = '2';
-service firebase.storage {
-  match /b/{bucket}/o {
-    match /uploads/{userId}/{allPaths=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}
-```
+`events_home_firestore_streambuilder.dart`
+- Stream: `FirebaseFirestore.instance.collection('events').snapshots()`
+- Purpose: auto refresh event lists when data changes
 
 ---
 
-## Key Concepts Covered
+## How to open this demo
 
-| Feature | Method | Screen |
-|---|---|---|
-| Sign in | `signInWithEmailAndPassword` | LoginScreen |
-| Sign up | `createUserWithEmailAndPassword` | SignupScreen |
-| Auth routing | `authStateChanges` stream | AuthWrapper |
-| Create doc | `addDoc(collection(db, 'notes'), data)` | FirestoreCRUDScreen |
-| Read docs | `getDocs(query)` | FirestoreCRUDScreen |
-| Update doc | `updateDoc(doc(db,'notes',id), changes)` | FirestoreCRUDScreen |
-| Delete doc | `deleteDoc(doc(db,'notes',id))` | FirestoreCRUDScreen |
-| Real-time | `.snapshots()` + `StreamBuilder` | FirestoreStreamScreen |
-| Upload | `uploadBytesResumable(ref, file)` | StorageScreen |
-| Progress | `task.snapshotEvents.listen(...)` | StorageScreen |
-| Download URL | `getDownloadURL(ref)` | StorageScreen |
-| List files | `listAll(ref)` | StorageScreen |
-| Delete file | `ref.delete()` | StorageScreen |
-| User profile | `updateDisplayName`, `sendEmailVerification` | ProfileScreen |
+1. Make sure Firebase is set up in this project (`firebase_options.dart`, Auth + Firestore enabled).
+2. Run the app.
+3. On Home screen tap **Firebase Events**.
+4. Sign up / login, create events, join events, and watch the lists update live.
+
+---
+
+## Learning tips
+
+- Start from the Home button check in `lib/home.dart` (`_openFirebaseEvents`).
+- Then open login / signup files to see Firebase Auth calls.
+- Then open the events file to see Firestore create, join (`arrayUnion`), and StreamBuilder.
