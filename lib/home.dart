@@ -8,7 +8,6 @@ import 'package:bq_test_project/user_list_screen.dart';
 import 'package:bq_test_project/validation_form_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 import 'api_integration/api_inetgration_screen.dart';
 import 'firebase/auth_login_firebase_auth.dart';
@@ -20,131 +19,329 @@ import 'tasbeeh_app/dashboard.dart';
 import 'tasbeeh_provider/dashboard.dart';
 
 /// This is very first screen.
-/// Okay
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  void _navigate(BuildContext context, Widget screen) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => screen));
-  }
-
-  /// If already logged in → events home, otherwise → login.
-  void _openFirebaseEvents(BuildContext context) {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user != null) {
-      _navigate(context, const EventsHomeFirestoreStreamBuilder());
-    } else {
-      _navigate(context, const AuthLoginFirebaseAuth());
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final buttons = <({String label, Color color, Widget screen})>[
-      (
-        label: 'Product Gallery',
-        color: Colors.indigo,
-        screen: const ProductGallery(),
-      ),
-      (
-        label: 'Registration Form',
-        color: Colors.teal,
-        screen: const RegistrationForm(),
-      ),
-      (
-        label: 'Validation Form',
-        color: Colors.deepPurple,
-        screen: const ValidationFormScreen(),
-      ),
-      (label: 'User List', color: Colors.blue, screen: const UserListScreen()),
-      (
-        label: 'Lifecycle Demo',
-        color: Colors.orange,
-        screen: const LifecycleDemo(),
-      ),
-      (
-        label: 'Settings',
-        color: Colors.blueGrey,
-        screen: const SettingsScreen(),
-      ),
-      (label: 'Test Screen', color: Colors.cyan, screen: const TestScreen()),
-      (
-        label: 'Tasbeeh Screen',
-        color: Colors.green,
-        screen: const TasbeehDashboard(),
-      ),
-      (
-        label: 'Tasbeeh With Providers',
-        color: Colors.lightGreen,
-        screen: const TasbeehDashboardWithProviderScreen(),
-      ),
-      (
-        label: 'Smart Home',
-        color: Colors.amber.shade800,
-        screen: const SmartHomeScreen(),
-      ),
-      (
-        label: 'Builders',
-        color: Colors.pink,
-        screen: const FlutterBuilderExample(),
-      ),
-      (
-        label: 'API Integration',
-        color: Colors.deepOrange,
-        screen: const ApiIntegrationScreen(),
-      ),
-      (
-        label: 'Shared Preferences',
-        color: Colors.brown,
-        screen: const SharedPrefsDemo(),
-      ),
-      (
-        label: 'Get Storage',
-        color: Colors.purple,
-        screen: const GetStorageDemo(),
-      ),
-    ];
-
     return Scaffold(
       appBar: AppBar(title: const Text('Home Screen')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Center(
-            child: Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              alignment: WrapAlignment.center,
+            child: Column(
               children: [
-                for (final item in buttons)
-                  FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: item.color,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 14,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        onPressed: () => _navigate(context, item.screen),
-                        child: Text(
-                          item.label,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      )
-                      .animate(key: UniqueKey())
-                      .fadeIn() // uses `Animate.defaultDuration`
-                      .scale() // inherits duration from fadeIn
-                      .move(
-                        delay: 300.ms,
-                        duration: 600.ms,
-                      ), // runs after the above w/new duration
+                // Product Gallery
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.indigo,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ProductGallery(),
+                      ),
+                    );
+                  },
+                  child: const Text('Product Gallery'),
+                ),
+                const SizedBox(height: 12),
+
+                // Registration Form
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.teal,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const RegistrationForm(),
+                      ),
+                    );
+                  },
+                  child: const Text('Registration Form'),
+                ),
+                const SizedBox(height: 12),
+
+                // Validation Form
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.deepPurple,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ValidationFormScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('Validation Form'),
+                ),
+                const SizedBox(height: 12),
+
+                // User List
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const UserListScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('User List'),
+                ),
+                const SizedBox(height: 12),
+
+                // Lifecycle Demo
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.orange,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LifecycleDemo(),
+                      ),
+                    );
+                  },
+                  child: const Text('Lifecycle Demo'),
+                ),
+                const SizedBox(height: 12),
+
+                // Settings
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.blueGrey,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SettingsScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('Settings'),
+                ),
+                const SizedBox(height: 12),
+
+                // Test Screen
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.cyan,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const TestScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('Test Screen'),
+                ),
+                const SizedBox(height: 12),
+
+                // Tasbeeh Screen
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const TasbeehDashboard(),
+                      ),
+                    );
+                  },
+                  child: const Text('Tasbeeh Screen'),
+                ),
+                const SizedBox(height: 12),
+
+                // Tasbeeh With Providers
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.lightGreen,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            const TasbeehDashboardWithProviderScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('Tasbeeh With Providers'),
+                ),
+                const SizedBox(height: 12),
+
+                // Smart Home
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.amber,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SmartHomeScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('Smart Home'),
+                ),
+                const SizedBox(height: 12),
+
+                // Builders
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.pink,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const FlutterBuilderExample(),
+                      ),
+                    );
+                  },
+                  child: const Text('Builders'),
+                ),
+                const SizedBox(height: 12),
+
+                // API Integration
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.deepOrange,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ApiIntegrationScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('API Integration'),
+                ),
+                const SizedBox(height: 12),
+
+                // Shared Preferences
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.brown,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SharedPrefsDemo(),
+                      ),
+                    );
+                  },
+                  child: const Text('Shared Preferences'),
+                ),
+                const SizedBox(height: 12),
+
+                // Get Storage
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.purple,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const GetStorageDemo(),
+                      ),
+                    );
+                  },
+                  child: const Text('Get Storage'),
+                ),
+                const SizedBox(height: 12),
+
+                // Firebase Events
                 FilledButton(
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.redAccent,
@@ -153,15 +350,27 @@ class HomeScreen extends StatelessWidget {
                       horizontal: 18,
                       vertical: 14,
                     ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
                   ),
-                  onPressed: () => _openFirebaseEvents(context),
-                  child: const Text(
-                    'Firebase Events',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-                  ),
+                  onPressed: () {
+                    final user = FirebaseAuth.instance.currentUser;
+                    if (user != null) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const EventsHomeFirestoreStreamBuilder(),
+                        ),
+                      );
+                    } else {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const AuthLoginFirebaseAuth(),
+                        ),
+                      );
+                    }
+                  },
+                  child: const Text('Firebase Events'),
                 ),
               ],
             ),

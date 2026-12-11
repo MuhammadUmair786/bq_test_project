@@ -33,27 +33,25 @@ class _TasbeehDashboardState extends State<TasbeehDashboard> {
     log("rebuild");
     return Scaffold(
       appBar: AppBar(title: const Text("My Tasbeehs")),
-      body: ListView.builder(
-        itemCount: tasbeehList.length,
-        itemBuilder: (context, index) {
-          Tasbeeh tasbeeh = tasbeehList[index];
-
-          return ListTile(
-            title: Text(tasbeeh.name),
-            subtitle: Text("Progress: ${tasbeeh.count}/${tasbeeh.target}"),
-            trailing: const Icon(Icons.arrow_forward_ios),
-            onTap: () async {
-              // Passing the specific item to the counter screen
-              await Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => CounterScreen(tasbeeh: tasbeeh),
-                ),
-              );
-              setState(() {}); // Refresh list when coming back
-            },
-          );
-        },
+      body: SingleChildScrollView(
+        child: Column(
+          children: tasbeehList.map((tasbeeh) {
+            return ListTile(
+              title: Text(tasbeeh.name),
+              subtitle: Text(
+                "Count: ${tasbeeh.count}, Target: ${tasbeeh.target}",
+              ),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => CounterScreen(tasbeeh: tasbeeh),
+                  ),
+                ).then((_) => setState(() {})); // Refresh when returning
+              },
+            );
+          }).toList(),
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _navigateToAddScreen,
