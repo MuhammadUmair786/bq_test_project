@@ -1,381 +1,159 @@
-import 'package:bq_test_project/flutter_builder_example.dart';
-import 'package:bq_test_project/life_cycle_demo.dart';
-import 'package:bq_test_project/product_gallery_screen.dart';
-import 'package:bq_test_project/registration_form.dart';
-import 'package:bq_test_project/setting_screen.dart';
-import 'package:bq_test_project/test.dart';
-import 'package:bq_test_project/user_list_screen.dart';
-import 'package:bq_test_project/validation_form_screen.dart';
+import 'package:bq_test_project/01_ui_basics/container_stack_screen.dart';
+import 'package:bq_test_project/01_ui_basics/expanded_flexible_screen.dart';
+import 'package:bq_test_project/01_ui_basics/layout_alignment_screen.dart';
+import 'package:bq_test_project/02_important_widgets/gestures_buttons_screen.dart';
+import 'package:bq_test_project/02_important_widgets/images_screen.dart';
+import 'package:bq_test_project/02_important_widgets/list_tile_wrap_screen.dart';
+import 'package:bq_test_project/03_stateless_stateful/lifecycle_demo.dart';
+import 'package:bq_test_project/03_stateless_stateful/settings_setstate_screen.dart';
+import 'package:bq_test_project/04_navigation_basics/page_a_screen.dart';
+import 'package:bq_test_project/05_navigation_with_data/product_gallery_screen.dart';
+import 'package:bq_test_project/06_forms/registration_form.dart';
+import 'package:bq_test_project/06_forms/validation_form_screen.dart';
+import 'package:bq_test_project/07_lists/user_list_screen.dart';
+import 'package:bq_test_project/08_builders/flutter_builder_example.dart';
+import 'package:bq_test_project/09_local_storage/get_storage.dart';
+import 'package:bq_test_project/09_local_storage/shared_preference.dart';
+import 'package:bq_test_project/10_setstate_mini_app/tasbeeh_app/dashboard.dart';
+import 'package:bq_test_project/11_provider/smart_home_provider/home_screen.dart';
+import 'package:bq_test_project/11_provider/tasbeeh_provider/dashboard.dart';
+import 'package:bq_test_project/12_api_integration/api_inetgration_screen.dart';
+import 'package:bq_test_project/13_firebase/auth_login_firebase_auth.dart';
+import 'package:bq_test_project/13_firebase/events_home_firestore_streambuilder.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-import 'api_integration/api_inetgration_screen.dart';
-import 'firebase/auth_login_firebase_auth.dart';
-import 'firebase/events_home_firestore_streambuilder.dart';
-import 'local_storage/get_storage.dart';
-import 'local_storage/shared_preference.dart';
-import 'smart_home_provider/home_screen.dart';
-import 'tasbeeh_app/dashboard.dart';
-import 'tasbeeh_provider/dashboard.dart';
-
-/// This is very first screen.
+/// Curriculum home — open lessons in numbered order.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Home Screen')),
+      appBar: AppBar(title: const Text('Flutter Lessons')),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Center(
-            child: Column(
-              children: [
-                // Product Gallery
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.indigo,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ProductGallery(),
-                      ),
-                    );
-                  },
-                  child: const Text('Product Gallery'),
-                ),
-                const SizedBox(height: 12),
-
-                // Registration Form
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.teal,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const RegistrationForm(),
-                      ),
-                    );
-                  },
-                  child: const Text('Registration Form'),
-                ),
-                const SizedBox(height: 12),
-
-                // Validation Form
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.deepPurple,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ValidationFormScreen(),
-                      ),
-                    );
-                  },
-                  child: const Text('Validation Form'),
-                ),
-                const SizedBox(height: 12),
-
-                // User List
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.blue,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const UserListScreen(),
-                      ),
-                    );
-                  },
-                  child: const Text('User List'),
-                ),
-                const SizedBox(height: 12),
-
-                // Lifecycle Demo
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.orange,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const LifecycleDemo(),
-                      ),
-                    );
-                  },
-                  child: const Text('Lifecycle Demo'),
-                ),
-                const SizedBox(height: 12),
-
-                // Settings
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.blueGrey,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const SettingsScreen(),
-                      ),
-                    );
-                  },
-                  child: const Text('Settings'),
-                ),
-                const SizedBox(height: 12),
-
-                // Test Screen
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.cyan,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const TestScreen(),
-                      ),
-                    );
-                  },
-                  child: const Text('Test Screen'),
-                ),
-                const SizedBox(height: 12),
-
-                // Tasbeeh Screen
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const TasbeehDashboard(),
-                      ),
-                    );
-                  },
-                  child: const Text('Tasbeeh Screen'),
-                ),
-                const SizedBox(height: 12),
-
-                // Tasbeeh With Providers
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.lightGreen,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            const TasbeehDashboardWithProviderScreen(),
-                      ),
-                    );
-                  },
-                  child: const Text('Tasbeeh With Providers'),
-                ),
-                const SizedBox(height: 12),
-
-                // Smart Home
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.amber,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const SmartHomeScreen(),
-                      ),
-                    );
-                  },
-                  child: const Text('Smart Home'),
-                ),
-                const SizedBox(height: 12),
-
-                // Builders
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.pink,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const FlutterBuilderExample(),
-                      ),
-                    );
-                  },
-                  child: const Text('Builders'),
-                ),
-                const SizedBox(height: 12),
-
-                // API Integration
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.deepOrange,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ApiIntegrationScreen(),
-                      ),
-                    );
-                  },
-                  child: const Text('API Integration'),
-                ),
-                const SizedBox(height: 12),
-
-                // Shared Preferences
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.brown,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const SharedPrefsDemo(),
-                      ),
-                    );
-                  },
-                  child: const Text('Shared Preferences'),
-                ),
-                const SizedBox(height: 12),
-
-                // Get Storage
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.purple,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const GetStorageDemo(),
-                      ),
-                    );
-                  },
-                  child: const Text('Get Storage'),
-                ),
-                const SizedBox(height: 12),
-
-                // Firebase Events
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.redAccent,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 14,
-                    ),
-                  ),
-                  onPressed: () {
-                    final user = FirebaseAuth.instance.currentUser;
-                    if (user != null) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              const EventsHomeFirestoreStreamBuilder(),
-                        ),
-                      );
-                    } else {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const AuthLoginFirebaseAuth(),
-                        ),
-                      );
-                    }
-                  },
-                  child: const Text('Firebase Events'),
-                ),
-              ],
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+          children: [
+            _section('01 · UI Basics'),
+            _lesson(context, 'Layout Alignment', const LayoutAlignmentScreen()),
+            _lesson(
+              context,
+              'Expanded vs Flexible',
+              const ExpandedFlexibleScreen(),
             ),
-          ),
+            _lesson(context, 'Container & Stack', const ProfileScreen()),
+
+            _section('02 · Important Widgets'),
+            _lesson(context, 'ListTile & Wrap', const ListTileWrapScreen()),
+            _lesson(context, 'Asset vs Network Images', const ImagesScreen()),
+            _lesson(
+              context,
+              'Gestures & Buttons',
+              const GesturesButtonsScreen(),
+            ),
+
+            _section('03 · Stateless / Stateful · setState'),
+            _lesson(context, 'Settings (setState)', const SettingsScreen()),
+            _lesson(context, 'Lifecycle Demo', const LifecycleDemo()),
+
+            _section('04 · Navigation Basics'),
+            _lesson(context, 'Push / Pop (no data)', const PageAScreen()),
+
+            _section('05 · Navigation with Data'),
+            _lesson(
+              context,
+              'Product Gallery → Detail',
+              const ProductGallery(),
+            ),
+
+            _section('06 · Forms'),
+            _lesson(context, 'Registration Form', const RegistrationForm()),
+            _lesson(context, 'Validation Form', const ValidationFormScreen()),
+
+            _section('07 · Lists'),
+            _lesson(context, 'User List', const UserListScreen()),
+
+            _section('08 · Builders'),
+            _lesson(context, 'Builder / Future / Stateful', const FlutterBuilderExample()),
+
+            _section('09 · Local Storage'),
+            _lesson(context, 'Shared Preferences', const SharedPrefsDemo()),
+            _lesson(context, 'Get Storage', const GetStorageDemo()),
+
+            _section('10 · setState Mini App'),
+            _lesson(context, 'Tasbeeh (setState)', const TasbeehDashboard()),
+
+            _section('11 · Provider'),
+            _lesson(
+              context,
+              'Tasbeeh with Provider',
+              const TasbeehDashboardWithProviderScreen(),
+            ),
+            _lesson(context, 'Smart Home', const SmartHomeScreen()),
+
+            _section('12 · API Integration'),
+            _lesson(context, 'API Integration', const ApiIntegrationScreen()),
+
+            _section('13 · Firebase'),
+            _lesson(
+              context,
+              'Firebase Auth / Events',
+              null,
+              onPressed: () {
+                final user = FirebaseAuth.instance.currentUser;
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => user != null
+                        ? const EventsHomeFirestoreStreamBuilder()
+                        : const AuthLoginFirebaseAuth(),
+                  ),
+                );
+              },
+            ),
+          ],
         ),
+      ),
+    );
+  }
+
+  Widget _section(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 20, bottom: 8),
+      child: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+          color: Colors.black87,
+        ),
+      ),
+    );
+  }
+
+  Widget _lesson(
+    BuildContext context,
+    String label,
+    Widget? screen, {
+    VoidCallback? onPressed,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          alignment: Alignment.centerLeft,
+        ),
+        onPressed: onPressed ??
+            () {
+              if (screen == null) return;
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => screen),
+              );
+            },
+        child: Text(label),
       ),
     );
   }

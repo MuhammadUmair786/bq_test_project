@@ -1,4 +1,4 @@
-import 'package:bq_test_project/tasbeeh_provider/counter_screen.dart';
+import 'package:bq_test_project/11_provider/tasbeeh_provider/counter_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

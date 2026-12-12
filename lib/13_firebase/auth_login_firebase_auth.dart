@@ -1,5 +1,5 @@
-import 'package:bq_test_project/firebase/auth_signup_firebase_auth.dart';
-import 'package:bq_test_project/firebase/events_home_firestore_streambuilder.dart';
+import 'package:bq_test_project/13_firebase/auth_signup_firebase_auth.dart';
+import 'package:bq_test_project/13_firebase/events_home_firestore_streambuilder.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 

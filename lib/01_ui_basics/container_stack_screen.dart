@@ -1,4 +1,3 @@
-import 'package:bq_test_project/home.dart';
 import 'package:flutter/material.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -99,13 +98,9 @@ class ProfileScreen extends StatelessWidget {
               ),
               ElevatedButton(
                 onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (BuildContext context) => const HomeScreen(),
-                    ),
-                  );
+                  Navigator.pop(context);
                 },
-                child: Text("Button"),
+                child: const Text('Back'),
               ),
             ],
           ),

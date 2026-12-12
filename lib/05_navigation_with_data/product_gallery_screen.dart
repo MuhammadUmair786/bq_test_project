@@ -1,4 +1,4 @@
-import 'package:bq_test_project/product_detail_screen.dart';
+import 'package:bq_test_project/05_navigation_with_data/product_detail_screen.dart';
 import 'package:flutter/material.dart';
 
 class ProductGallery extends StatelessWidget {
@@ -14,24 +14,13 @@ class ProductGallery extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(
+          spacing: 20,
           children: [
             const Text(
               "Available Items",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
-            GestureDetector(
-              onTap: () {
-                print("HI");
-              },
-              onDoubleTap: () {
-                print("Helow");
-              },
-              onLongPress: () {
-                print("H123");
-              },
-              child: Text("button"),
-            ),
-            const SizedBox(height: 10),
+
             // Example of a clickable product card
             GestureDetector(
               onTap: () {
@@ -39,7 +28,7 @@ class ProductGallery extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) => const ProductDetails(
-                      name: "Wireless Headphones 2",
+                      name: "Wireless Headphones",
                       price: "\$199",
                     ),
                   ),
@@ -70,6 +59,49 @@ class ProductGallery extends StatelessWidget {
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                         Text("High Quality Sound"),
+                      ],
+                    ),
+                    const Spacer(),
+                    const Icon(Icons.arrow_forward_ios, size: 16),
+                  ],
+                ),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const ProductDetails(name: "Laptop", price: "\$491.45"),
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(15),
+                  boxShadow: [
+                    const BoxShadow(color: Colors.black12, blurRadius: 5),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    const CircleAvatar(
+                      radius: 30,
+                      backgroundColor: Colors.red,
+                      child: Icon(Icons.headset, color: Colors.white),
+                    ),
+                    const SizedBox(width: 20),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: const [
+                        Text(
+                          "Laptop",
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        Text("Apple"),
                       ],
                     ),
                     const Spacer(),

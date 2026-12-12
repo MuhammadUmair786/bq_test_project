@@ -1,4 +1,4 @@
-import 'package:bq_test_project/user_card.dart';
+import 'package:bq_test_project/02_important_widgets/reusable_user_card.dart';
 import 'package:flutter/material.dart';
 
 class User {

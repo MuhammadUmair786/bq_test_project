@@ -36,8 +36,10 @@ class _CounterScreenState extends State<CounterScreen> {
               child: Container(
                 height: 150,
                 width: 150,
-                decoration: const BoxDecoration(
-                  color: Colors.green,
+                decoration: BoxDecoration(
+                  color: widget.tasbeeh.count < widget.tasbeeh.target
+                      ? Colors.green
+                      : Colors.red,
                   shape: BoxShape.circle,
                 ),
                 child: const Center(

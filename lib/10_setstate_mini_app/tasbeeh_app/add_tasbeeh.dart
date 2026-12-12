@@ -28,7 +28,7 @@ class AddTasbeehScreen extends StatelessWidget {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
-                final newItem = Tasbeeh(
+                final Tasbeeh newItem = Tasbeeh(
                   name: nameController.text,
                   target: int.parse(targetController.text),
                 );

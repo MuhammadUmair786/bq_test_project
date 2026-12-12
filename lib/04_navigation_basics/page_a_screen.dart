@@ -1,0 +1,38 @@
+import 'package:bq_test_project/04_navigation_basics/page_b_screen.dart';
+import 'package:flutter/material.dart';
+
+/// Lesson 04 — Basic navigation (push / pop, no data)
+class PageAScreen extends StatelessWidget {
+  const PageAScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('04 · Page A')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'This screen only navigates.\nNo data is passed yet.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            FilledButton(
+              onPressed: () {
+                // push = open a new screen on top of the stack
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const PageBScreen(),
+                  ),
+                );
+              },
+              child: const Text('Go to Page B (push)'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

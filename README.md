@@ -1,32 +1,23 @@
-# Topics for Sat 28 Feb
+# BQ Test Project — Teaching Repo
 
-1. context -> address
-2. key -> id-card
-3. screen navigation
+Flutter + Dart examples for classroom demos (Bano Qabil).
 
-4. mainAxisAllignmet vs crossAxisAllignmet & mainAxisSize
+## Curricula
 
-5. Expanded and FLexible
+| Path | What |
+|------|------|
+| [`dart_programming/`](dart_programming/) | Pure Dart lessons (no UI). Run with `dart run dart_programming/01_data_types.dart` |
+| [`lib/`](lib/) | Flutter UI lessons in numbered folders. See [`lib/README.md`](lib/README.md) |
 
-6. GestureDetector and InkWell
+## Run the Flutter app
 
-8. ListTile
+```bash
+flutter pub get
+flutter run
+```
 
-9. AssetImages vs Network Images
-
-10. statefull widget vs stateless widget
-
-7. make widget reusable
-
-11. Wrap Widget
+The home screen lists lessons **01 → 13** in teaching order.
 
 
 
-1. make-up class
-2. Project discussion
-3. Student selection
-4. github
-
-
-sardar.muhammad.umair.786+bq@gmail.com
-Admin@123
+future/await explanitiojn befofre navigation

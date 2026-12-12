@@ -41,13 +41,18 @@ class _TasbeehDashboardState extends State<TasbeehDashboard> {
               subtitle: Text(
                 "Count: ${tasbeeh.count}, Target: ${tasbeeh.target}",
               ),
-              onTap: () {
-                Navigator.push(
+              onTap: () async {
+                await Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => CounterScreen(tasbeeh: tasbeeh),
                   ),
-                ).then((_) => setState(() {})); // Refresh when returning
+                ).then((a) {
+                  setState(() {});
+                  print("Returned from CounterScreen, ${tasbeeh.count}.");
+                }); // Refresh when returning
+
+                print("Navigated to CounterScreen for ${tasbeeh.name}");
               },
             );
           }).toList(),
