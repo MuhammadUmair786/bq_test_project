@@ -1,9 +1,9 @@
-import 'package:bq_test_project/11_provider/tasbeeh_provider/counter_screen.dart';
+import 'package:bq_test_project/11_provider/tasbeeh_provider/tasbeeh_counter_with_provider_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'add_screen.dart';
-import 'provider.dart';
+import 'add_tasbeeh_with_provider_screen.dart';
+import 'tasbeeh_provider.dart';
 
 class TasbeehDashboardWithProviderScreen extends StatelessWidget {
   const TasbeehDashboardWithProviderScreen({super.key});
@@ -25,7 +25,8 @@ class TasbeehDashboardWithProviderScreen extends StatelessWidget {
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => CounterScreen(index: index),
+                builder: (context) =>
+                    TasbeehCounterWithProviderScreen(index: index),
               ),
             ),
           );
@@ -34,7 +35,9 @@ class TasbeehDashboardWithProviderScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => AddScreen()),
+          MaterialPageRoute(
+            builder: (context) => const AddTasbeehWithProviderScreen(),
+          ),
         ),
         child: const Icon(Icons.add),
       ),

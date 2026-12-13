@@ -21,7 +21,7 @@ void main() {
 
   // || (OR) — true if AT LEAST ONE side is true
   print('\n--- ||  (OR) ---');
-  print('true  || true  = ${true || true}');
+  print('true  || true  = ${true}');
   print('true  || false = ${true || false}');
   print('false || true  = ${false || true}');
   print('false || false = ${false || false}');

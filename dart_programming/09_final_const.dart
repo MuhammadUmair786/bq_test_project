@@ -95,7 +95,7 @@ PRACTICE QUESTIONS (Lesson 09 — final vs const)
 11. Fix the mistake (explain, don't just delete):
       const int count = someList.length;  // someList built at runtime
 
-12. Write a short rule of thumb for students:
+12. Write a short rule of thumb:
       "Use const when ____. Use final when ____. Use var when ____."
 ============================================================
 */

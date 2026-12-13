@@ -1,14 +1,14 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 
-class LifecycleDemo extends StatefulWidget {
-  const LifecycleDemo({super.key});
+class LifecycleDemoScreen extends StatefulWidget {
+  const LifecycleDemoScreen({super.key});
 
   @override
-  State<LifecycleDemo> createState() => _LifecycleDemoState();
+  State<LifecycleDemoScreen> createState() => _LifecycleDemoScreenState();
 }
 
-class _LifecycleDemoState extends State<LifecycleDemo> {
+class _LifecycleDemoScreenState extends State<LifecycleDemoScreen> {
   int _counter = 0;
   late Timer _timer;
   Color _bgColor = Colors.white;

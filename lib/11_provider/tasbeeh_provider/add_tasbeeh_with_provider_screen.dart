@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'provider.dart';
+import 'tasbeeh_provider.dart';
 
-class AddScreen extends StatefulWidget {
-  AddScreen({super.key});
+class AddTasbeehWithProviderScreen extends StatefulWidget {
+  const AddTasbeehWithProviderScreen({super.key});
 
   @override
-  State<AddScreen> createState() => _AddScreenState();
+  State<AddTasbeehWithProviderScreen> createState() =>
+      _AddTasbeehWithProviderScreenState();
 }
 
-class _AddScreenState extends State<AddScreen> {
+class _AddTasbeehWithProviderScreenState
+    extends State<AddTasbeehWithProviderScreen> {
   final _formKey = GlobalKey<FormState>();
 
   String _name = '';

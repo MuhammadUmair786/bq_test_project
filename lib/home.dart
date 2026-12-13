@@ -4,26 +4,26 @@ import 'package:bq_test_project/01_ui_basics/layout_alignment_screen.dart';
 import 'package:bq_test_project/02_important_widgets/gestures_buttons_screen.dart';
 import 'package:bq_test_project/02_important_widgets/images_screen.dart';
 import 'package:bq_test_project/02_important_widgets/list_tile_wrap_screen.dart';
-import 'package:bq_test_project/03_stateless_stateful/lifecycle_demo.dart';
+import 'package:bq_test_project/03_stateless_stateful/lifecycle_demo_screen.dart';
 import 'package:bq_test_project/03_stateless_stateful/settings_setstate_screen.dart';
-import 'package:bq_test_project/04_navigation_basics/page_a_screen.dart';
+import 'package:bq_test_project/04_navigation_basics/nav_start_screen.dart';
 import 'package:bq_test_project/05_navigation_with_data/product_gallery_screen.dart';
-import 'package:bq_test_project/06_forms/registration_form.dart';
+import 'package:bq_test_project/06_forms/registration_form_screen.dart';
 import 'package:bq_test_project/06_forms/validation_form_screen.dart';
 import 'package:bq_test_project/07_lists/user_list_screen.dart';
-import 'package:bq_test_project/08_builders/flutter_builder_example.dart';
-import 'package:bq_test_project/09_local_storage/get_storage.dart';
-import 'package:bq_test_project/09_local_storage/shared_preference.dart';
-import 'package:bq_test_project/10_setstate_mini_app/tasbeeh_app/dashboard.dart';
-import 'package:bq_test_project/11_provider/smart_home_provider/home_screen.dart';
-import 'package:bq_test_project/11_provider/tasbeeh_provider/dashboard.dart';
-import 'package:bq_test_project/12_api_integration/api_inetgration_screen.dart';
+import 'package:bq_test_project/08_builders/builders_demo_screen.dart';
+import 'package:bq_test_project/09_local_storage/get_storage_demo.dart';
+import 'package:bq_test_project/09_local_storage/shared_preferences_demo.dart';
+import 'package:bq_test_project/10_setstate_mini_app/tasbeeh_app/tasbeeh_dashboard_screen.dart';
+import 'package:bq_test_project/11_provider/smart_home_provider/smart_home_screen.dart';
+import 'package:bq_test_project/11_provider/tasbeeh_provider/tasbeeh_dashboard_screen.dart';
+import 'package:bq_test_project/12_api_integration/api_integration_screen.dart';
 import 'package:bq_test_project/13_firebase/auth_login_firebase_auth.dart';
 import 'package:bq_test_project/13_firebase/events_home_firestore_streambuilder.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-/// Curriculum home — open lessons in numbered order.
+/// Home menu — open Flutter lessons in order (01 → 13).
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -42,7 +42,7 @@ class HomeScreen extends StatelessWidget {
               'Expanded vs Flexible',
               const ExpandedFlexibleScreen(),
             ),
-            _lesson(context, 'Container & Stack', const ProfileScreen()),
+            _lesson(context, 'Container & Stack', const ContainerStackScreen()),
 
             _section('02 · Important Widgets'),
             _lesson(context, 'ListTile & Wrap', const ListTileWrapScreen()),
@@ -54,35 +54,35 @@ class HomeScreen extends StatelessWidget {
             ),
 
             _section('03 · Stateless / Stateful · setState'),
-            _lesson(context, 'Settings (setState)', const SettingsScreen()),
-            _lesson(context, 'Lifecycle Demo', const LifecycleDemo()),
+            _lesson(context, 'Settings (setState)', const SettingsSetStateScreen()),
+            _lesson(context, 'Lifecycle Demo', const LifecycleDemoScreen()),
 
             _section('04 · Navigation Basics'),
-            _lesson(context, 'Push / Pop (no data)', const PageAScreen()),
+            _lesson(context, 'Push / Pop (no data)', const NavStartScreen()),
 
             _section('05 · Navigation with Data'),
             _lesson(
               context,
               'Product Gallery → Detail',
-              const ProductGallery(),
+              const ProductGalleryScreen(),
             ),
 
             _section('06 · Forms'),
-            _lesson(context, 'Registration Form', const RegistrationForm()),
+            _lesson(context, 'Registration Form', const RegistrationFormScreen()),
             _lesson(context, 'Validation Form', const ValidationFormScreen()),
 
             _section('07 · Lists'),
             _lesson(context, 'User List', const UserListScreen()),
 
             _section('08 · Builders'),
-            _lesson(context, 'Builder / Future / Stateful', const FlutterBuilderExample()),
+            _lesson(context, 'Builder / Future / Stateful', const BuildersDemoScreen()),
 
             _section('09 · Local Storage'),
             _lesson(context, 'Shared Preferences', const SharedPrefsDemo()),
             _lesson(context, 'Get Storage', const GetStorageDemo()),
 
             _section('10 · setState Mini App'),
-            _lesson(context, 'Tasbeeh (setState)', const TasbeehDashboard()),
+            _lesson(context, 'Tasbeeh (setState)', const TasbeehDashboardScreen()),
 
             _section('11 · Provider'),
             _lesson(

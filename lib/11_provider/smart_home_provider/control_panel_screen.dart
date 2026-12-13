@@ -5,8 +5,8 @@ import 'package:provider/provider.dart';
 
 import 'security_provider.dart';
 
-class ControlPanel extends StatelessWidget {
-  const ControlPanel({super.key});
+class ControlPanelScreen extends StatelessWidget {
+  const ControlPanelScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

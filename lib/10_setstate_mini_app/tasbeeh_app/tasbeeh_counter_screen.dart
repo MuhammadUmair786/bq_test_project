@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
-import 'model.dart';
+import 'package:bq_test_project/models/tasbeeh_model.dart';
 
-class CounterScreen extends StatefulWidget {
+class TasbeehCounterScreen extends StatefulWidget {
   final Tasbeeh tasbeeh;
-  const CounterScreen({super.key, required this.tasbeeh});
+  const TasbeehCounterScreen({super.key, required this.tasbeeh});
 
   @override
-  State<CounterScreen> createState() => _CounterScreenState();
+  State<TasbeehCounterScreen> createState() => _TasbeehCounterScreenState();
 }
 
-class _CounterScreenState extends State<CounterScreen> {
+class _TasbeehCounterScreenState extends State<TasbeehCounterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

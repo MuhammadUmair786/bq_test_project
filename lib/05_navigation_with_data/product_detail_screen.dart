@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-class ProductDetails extends StatelessWidget {
+class ProductDetailScreen extends StatelessWidget {
   final String name;
   final String price;
 
-  const ProductDetails({super.key, required this.name, required this.price});
+  const ProductDetailScreen({super.key, required this.name, required this.price});
 
   @override
   Widget build(BuildContext context) {

@@ -1,13 +1,12 @@
 import 'package:bq_test_project/11_provider/smart_home_provider/security_provider.dart';
-import 'package:bq_test_project/11_provider/tasbeeh_provider/provider.dart';
+import 'package:bq_test_project/11_provider/tasbeeh_provider/tasbeeh_provider.dart';
 import 'package:bq_test_project/home.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Uncomment when teaching lesson 13 (Firebase):
-  // import firebase_core + firebase_options, then:
+  // For lesson 13 (Firebase), import firebase_core + firebase_options, then:
   // await Firebase.initializeApp(
   //   options: DefaultFirebaseOptions.currentPlatform,
   // );

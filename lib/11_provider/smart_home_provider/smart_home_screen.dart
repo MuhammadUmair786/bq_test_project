@@ -35,7 +35,7 @@ class SmartHomeScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const ControlPanel()),
+                MaterialPageRoute(builder: (context) => const ControlPanelScreen()),
               ),
               child: const Text("Go to Control Panel"),
             ),

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class RegistrationForm extends StatefulWidget {
-  const RegistrationForm({super.key});
+class RegistrationFormScreen extends StatefulWidget {
+  const RegistrationFormScreen({super.key});
 
   @override
-  State<RegistrationForm> createState() => _RegistrationFormState();
+  State<RegistrationFormScreen> createState() => _RegistrationFormScreenState();
 }
 
-class _RegistrationFormState extends State<RegistrationForm> {
+class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
   // 1. Create a GlobalKey to uniquely identify the Form widget
   final _formKey = GlobalKey<FormState>();
 

@@ -78,7 +78,7 @@ PRACTICE QUESTIONS (Lesson 10 — OOP)
 5. Add marks (int). Add method isPass() => marks >= 50. Test two students.
 
 6. Why are toyota.kmDriven and honda.kmDriven different after drive()?
-   What does that teach about separate objects?
+   What does that show about separate objects?
 
 --- Constructors ---
 7. Add optional named age with default 18 on Student.

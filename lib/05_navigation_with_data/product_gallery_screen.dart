@@ -1,8 +1,8 @@
 import 'package:bq_test_project/05_navigation_with_data/product_detail_screen.dart';
 import 'package:flutter/material.dart';
 
-class ProductGallery extends StatelessWidget {
-  const ProductGallery({super.key});
+class ProductGalleryScreen extends StatelessWidget {
+  const ProductGalleryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class ProductGallery extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const ProductDetails(
+                    builder: (context) => const ProductDetailScreen(
                       name: "Wireless Headphones",
                       price: "\$199",
                     ),
@@ -73,7 +73,7 @@ class ProductGallery extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) =>
-                        const ProductDetails(name: "Laptop", price: "\$491.45"),
+                        const ProductDetailScreen(name: "Laptop", price: "\$491.45"),
                   ),
                 );
               },

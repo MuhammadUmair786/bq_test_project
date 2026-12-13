@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'provider.dart';
+import 'tasbeeh_provider.dart';
 
-class CounterScreen extends StatelessWidget {
+class TasbeehCounterWithProviderScreen extends StatelessWidget {
   final int index;
-  const CounterScreen({super.key, required this.index});
+  const TasbeehCounterWithProviderScreen({super.key, required this.index});
 
   @override
   Widget build(BuildContext context) {

@@ -1,14 +1,14 @@
-import 'package:bq_test_project/04_navigation_basics/page_b_screen.dart';
+import 'package:bq_test_project/04_navigation_basics/nav_end_screen.dart';
 import 'package:flutter/material.dart';
 
 /// Lesson 04 — Basic navigation (push / pop, no data)
-class PageAScreen extends StatelessWidget {
-  const PageAScreen({super.key});
+class NavStartScreen extends StatelessWidget {
+  const NavStartScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('04 · Page A')),
+      appBar: AppBar(title: const Text('04 · Start Screen')),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -24,11 +24,11 @@ class PageAScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const PageBScreen(),
+                    builder: (context) => const NavEndScreen(),
                   ),
                 );
               },
-              child: const Text('Go to Page B (push)'),
+              child: const Text('Go to End Screen (push)'),
             ),
           ],
         ),

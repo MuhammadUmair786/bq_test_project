@@ -2,14 +2,14 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 
-class FlutterBuilderExample extends StatefulWidget {
-  const FlutterBuilderExample({super.key});
+class BuildersDemoScreen extends StatefulWidget {
+  const BuildersDemoScreen({super.key});
 
   @override
-  State<FlutterBuilderExample> createState() => _FlutterBuilderExampleState();
+  State<BuildersDemoScreen> createState() => _BuildersDemoScreenState();
 }
 
-class _FlutterBuilderExampleState extends State<FlutterBuilderExample> {
+class _BuildersDemoScreenState extends State<BuildersDemoScreen> {
   // Mock API function for FutureBuilder
   Future<String> simulateApiCall() async {
     log("Data fetching started");

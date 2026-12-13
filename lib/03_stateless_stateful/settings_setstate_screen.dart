@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+class SettingsSetStateScreen extends StatefulWidget {
+  const SettingsSetStateScreen({super.key});
 
   @override
-  State<SettingsScreen> createState() => _SettingsScreenState();
+  State<SettingsSetStateScreen> createState() => _SettingsSetStateScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> {
+class _SettingsSetStateScreenState extends State<SettingsSetStateScreen> {
   // 1. Define the Boolean States
   bool _isWifiOn = false;
   bool _isNotificationsEnabled = true;

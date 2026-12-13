@@ -1,4 +1,4 @@
-import 'package:bq_test_project/10_setstate_mini_app/tasbeeh_app/model.dart';
+import 'package:bq_test_project/models/tasbeeh_model.dart';
 import 'package:flutter/material.dart';
 
 class TasbeehProvider extends ChangeNotifier {

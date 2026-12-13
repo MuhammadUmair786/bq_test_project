@@ -2,22 +2,24 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 
-import 'add_tasbeeh.dart';
-import 'counter_screen.dart';
-import 'model.dart';
+import 'package:bq_test_project/models/tasbeeh_model.dart';
 
-class TasbeehDashboard extends StatefulWidget {
-  const TasbeehDashboard({super.key});
+import 'add_tasbeeh_screen.dart';
+import 'tasbeeh_counter_screen.dart';
+
+class TasbeehDashboardScreen extends StatefulWidget {
+  const TasbeehDashboardScreen({super.key});
 
   @override
-  State<TasbeehDashboard> createState() => _TasbeehDashboardState();
+  State<TasbeehDashboardScreen> createState() => _TasbeehDashboardScreenState();
 }
 
-class _TasbeehDashboardState extends State<TasbeehDashboard> {
+class _TasbeehDashboardScreenState extends State<TasbeehDashboardScreen> {
   final List<Tasbeeh> tasbeehList = [];
 
-  // Function to navigate and WAIT for the new item
-  void _navigateToAddScreen() async {
+  // await Navigator.push = wait until the next screen pops a result
+  // (same idea as await Future in Dart lesson 11)
+  void _navigateToAddTasbeeh() async {
     final Tasbeeh? newItem = await Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => const AddTasbeehScreen()),
@@ -42,24 +44,25 @@ class _TasbeehDashboardState extends State<TasbeehDashboard> {
                 "Count: ${tasbeeh.count}, Target: ${tasbeeh.target}",
               ),
               onTap: () async {
+                // .then runs when the Future from push completes (screen popped)
                 await Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => CounterScreen(tasbeeh: tasbeeh),
+                    builder: (context) => TasbeehCounterScreen(tasbeeh: tasbeeh),
                   ),
-                ).then((a) {
-                  setState(() {});
-                  print("Returned from CounterScreen, ${tasbeeh.count}.");
-                }); // Refresh when returning
+                ).then((_) {
+                  setState(() {}); // refresh UI after coming back
+                  print('Returned from TasbeehCounterScreen, ${tasbeeh.count}.');
+                });
 
-                print("Navigated to CounterScreen for ${tasbeeh.name}");
+                print('Came back from TasbeehCounterScreen for ${tasbeeh.name}');
               },
             );
           }).toList(),
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: _navigateToAddScreen,
+        onPressed: _navigateToAddTasbeeh,
         child: const Icon(Icons.add),
       ),
     );

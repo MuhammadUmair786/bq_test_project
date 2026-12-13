@@ -1,65 +1,133 @@
-# Dart Programming — Student Lessons
+# Dart Programming — Class Slides
 
-Pure Dart examples. No Flutter UI. No online compiler needed.
-
-## How to run (use the terminal)
-
-This project is also a Flutter app. Clicking **Run** above `main()` often starts a **device / emulator** first — that is for Flutter, not these lessons.
-
-For these files, run them as plain Dart in the terminal (from the **project root**):
+Pure Dart. No Flutter UI. Run from project root:
 
 ```bash
 dart run dart_programming/01_data_types.dart
 ```
 
-Change the file name for any other lesson, for example:
+---
 
-```bash
-dart run dart_programming/03_conditional_logic.dart
-dart run dart_programming/10_oop.dart
+# Lessons at a glance
+
+| # | Topic | # | Topic |
+|---|--------|---|--------|
+| 01 | Data types | 07 | Null safety |
+| 02 | Operators | 08 | Error handling |
+| 03 | Conditionals | 09 | final vs const |
+| 04 | Loops | 10 | OOP |
+| 05 | Functions | 11 | async / await |
+| 06 | **Pass by value vs reference** | | |
+
+Finish **11** before Flutter futures, APIs, Firebase.
+
+---
+
+# SLIDE · Pass by Value vs Pass by Reference
+
+## One-line rule
+
+| | Pass by **value** | Pass by **reference** |
+|---|-------------------|------------------------|
+| What you send | A **photocopy** | The **same object** |
+| Change inside function | Original stays safe | Original can change |
+| Types | `int` `double` `bool` `String` | `List` `Map` objects |
+
+```text
+VALUE                          REFERENCE
+score ──photocopy──► fn       fruits ──same list──► fn
+         ✂ copy                        🔗 shared
+fn changes copy only           fn.add(...) changes caller too
 ```
 
-Output appears in the terminal as `print(...)` lines. No phone or emulator needed.
+---
 
-### Optional: Code Runner extension
+## Pass by value = photocopy
 
-Install the **Code Runner** extension, open a lesson file, then right‑click → **Run Code**. That also runs with `dart` and skips the device.
+```dart
+int score = 10;
+bumpInt(score);   // function gets a copy
+// score is still 10
+```
 
-## Lessons
+**Analogy:** You photocopy your homework. Friend scribbles on the copy — yours is clean.
 
-| # | File | Topics |
-|---|------|--------|
-| 01 | `01_data_types.dart` | bool, String, int, double, List, Map |
-| 02 | `02_operators.dart` | Logical + Relational operators |
-| 03 | `03_conditional_logic.dart` | if / else / else if / ternary |
-| 04 | `04_loops.dart` | for, while, do-while, ++/--, break, continue |
-| 05 | `05_functions.dart` | return types, params, `=>`, named / required |
-| 06 | `06_data_passing.dart` | pass-by-value vs pass-by-reference |
-| 07 | `07_null_safety.dart` | `?`, `!`, `??` |
-| 08 | `08_error_handling.dart` | try / catch / finally |
-| 09 | `09_final_const.dart` | final vs const + compile-time vs runtime |
-| 10 | `10_oop.dart` | class, object, constructor |
+---
 
+## Pass by reference = same locker
 
-What is the output?
+```dart
+List<String> fruits = ['apple'];
+addFruit(fruits); // same list in memory
+// fruits is now ['apple', 'mango']
+```
 
-void main() {
-  
-}
+**Analogy:** You give a friend the key to your locker. What they put in, you see too.
 
+---
 
-What is the output?
+## Memory picture
 
-int square(int n) => n * n;
+```mermaid
+flowchart LR
+  subgraph value["Pass by value"]
+    A["score = 10"] -->|copy| B["fn: value = 11"]
+  end
+  subgraph ref["Pass by reference"]
+    C["fruits ──► List"] --> D["fn uses SAME List"]
+  end
+```
 
-void main() {
-  int a = 3;
-  print(square(++a));
-  print(a);
+---
 
-  int sum = 0;
-  for (int i = 1; i <= 3; i++) {
-    sum += i;
-  }
-  print(sum);
-}
+## Quick check (ask the class)
+
+| Call | Does caller change? |
+|------|---------------------|
+| `bumpInt(score)` on an `int` | No |
+| `list.add('x')` inside fn | Yes |
+| `person.age++` inside fn | Yes |
+| `name = 'New'` on a `String` param | No (new string, not same) |
+
+---
+
+## Teacher tip
+
+> Dart people often say “everything is a reference” under the hood —  
+> for students, teach the **practical rule**:  
+> **numbers / bool / String → behave like value**  
+> **List / Map / your classes → mutating fields/items affects the caller**.
+
+Same idea later in Flutter: sharing one `Tasbeeh` object across screens = reference.
+
+---
+
+# Other quick slides
+
+## final vs const
+
+| | `final` | `const` |
+|---|---------|---------|
+| When | Once, at **runtime** | Known at **compile time** |
+| Example | `final now = DateTime.now();` | `const pi = 3.14;` |
+
+## Null operators
+
+| Op | Meaning |
+|----|---------|
+| `T?` | May be null |
+| `!` | “Trust me, not null” |
+| `??` | Use fallback if null |
+
+## await vs .then
+
+```text
+Future ──waiting──► value / error
+
+await  → pause here, then continue (preferred in class)
+.then  → callback chain
+```
+
+## Class tip
+
+Predict the `print` **before** running. Then run. Argue. Re-run.
