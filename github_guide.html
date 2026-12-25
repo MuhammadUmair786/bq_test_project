@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub for beginners: Desktop and terminal</title>
+<style>
+  /* The page is drawn as a Git history: green line = main, violet line = a branch.
+     Violet panels = GitHub Desktop. Navy panels = terminal. No JavaScript. */
+  :root {
+    --ink: #17264d;
+    --soft: #4a587c;
+    --desk: #e6ecf5;
+    --paper: #ffffff;
+    --rule: #bccbe3;
+    --red: #bd1a2b;
+    --main: #17693f;
+    --branch: #6a3fb5;
+    --tint: #f3eefb;
+    --marker: #ffe873;
+    --guide: "Trebuchet MS", "Segoe UI", Ubuntu, sans-serif;
+    --code: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  }
+  *, ::before, ::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: light; }
+  body { margin: 0; background: var(--desk); color: var(--ink); font: 1.125rem/1.55 var(--guide); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1, h2 { line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+  h1 { font-size: clamp(2.3rem, 5.5vw, 3.9rem); }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+  h3 { font-size: 1.45rem; line-height: 1.25; }
+  h4 { font-size: 1.05rem; }
+  a { color: inherit; text-underline-offset: .2em; }
+  code, samp { font-family: var(--code); font-size: .9em; overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+  .lead { color: var(--soft); max-width: 62ch; margin-top: .75rem; }
+
+  /* Top bar and the Desktop / Terminal switch */
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--ink); color: #fff; }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-block: .6rem; }
+  .bar nav { display: flex; gap: 1.25rem; overflow-x: auto; font-size: 1rem; padding: .25rem; }
+  .bar nav a { white-space: nowrap; text-decoration: none; }
+  .bar nav a:hover { text-decoration: underline; }
+  .bar :focus-visible { outline-color: var(--marker); }
+  .switch { display: flex; flex: none; border: 2px solid #fff; border-radius: 8px; margin: 0; padding: 0; overflow: hidden; }
+  .switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .switch label { position: relative; cursor: pointer; padding: .3rem .85rem; font-size: 1rem; }
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .switch label:has(:checked) { background: var(--marker); color: var(--ink); font-weight: bold; }
+  .switch label:has(:focus-visible) { box-shadow: inset 0 0 0 3px var(--red); }
+  body:has(#show-gui:checked) .cli, body:has(#show-cli:checked) .gui { display: none; }
+  body:has(#show-gui:checked) .do, body:has(#show-cli:checked) .do { grid-template-columns: minmax(0, 1fr); }
+
+  /* Opening */
+  .open { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: center; padding-block: 3.5rem 4rem; }
+  .open p { margin-top: 1.1rem; max-width: 46ch; }
+  .before, .after { background: var(--paper); border: 1px solid var(--rule); padding: 1.25rem 1.5rem; }
+  .before { transform: rotate(-1.5deg); margin-right: 2.5rem; }
+  .after { position: relative; margin: -.6rem 0 0 2.5rem; border: 3px solid var(--main); }
+  .before ul, .log { list-style: none; padding: 0; margin-top: .6rem; }
+  .before li { font: .98rem/1.75 var(--code); color: var(--red); text-decoration: line-through; overflow-wrap: anywhere; }
+  .log li { position: relative; padding: 0 0 .85rem 1.9rem; line-height: 1.35; }
+  .log li:last-child { padding-bottom: 0; }
+  .log li::before { content: ""; position: absolute; left: 2px; top: .25rem; width: 14px; height: 14px; border-radius: 50%; background: var(--main); z-index: 1; }
+  .log li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: .5rem; bottom: -.4rem; width: 4px; background: var(--main); }
+  .log small { display: block; color: var(--soft); font-size: .92rem; }
+
+  /* The spine: each section is a commit on main */
+  .spine { position: relative; }
+  .spine > section { position: relative; padding: 0 0 5rem 4.5rem; }
+  .spine > section::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 6px; background: var(--main); }
+  .spine > section > h2::before { content: ""; position: absolute; left: 0; top: .1em; width: 26px; height: 26px; border-radius: 50%; background: var(--desk); border: 6px solid var(--main); }
+  .spine > section:first-child::before { top: 14px; }
+  .spine > section:last-child::before { bottom: auto; height: 20px; }
+  /* The team section forks off main and merges back */
+  .spine > #team::after { content: ""; position: absolute; left: 13px; top: 4.5rem; bottom: 2.5rem; width: 34px; border: 6px solid var(--branch); border-left: 0; border-radius: 0 34px 34px 0; }
+
+  /* Three places */
+  .places { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .75rem; align-items: center; margin-top: 2rem; }
+  .place { background: var(--paper); border: 3px solid var(--ink); padding: 1.1rem 1.2rem; align-self: stretch; }
+  .place p { font-size: 1.02rem; margin-top: .3rem; }
+  .place.cloud { border-color: var(--main); border-radius: 30px; padding-inline: 1.5rem; }
+  .hop { text-align: center; font-weight: bold; color: var(--main); }
+  .hop::after { content: "→"; display: block; font-size: 2.2rem; line-height: 1; }
+  .back { grid-column: 1 / -1; border: 3px solid var(--branch); border-top: 0; border-radius: 0 0 18px 18px; padding: .6rem 1rem .7rem; margin-inline: 3rem; text-align: center; color: var(--branch); }
+  .words { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 2.5rem; margin-top: 2.25rem; }
+  .words dt { font-weight: bold; font-size: 1.15rem; }
+
+  /* Steps with a Desktop panel and a Terminal panel */
+  .steps { list-style: none; padding: 0; margin-top: 2rem; }
+  .steps > li { border-top: 2px solid var(--ink); padding: 1.5rem 0 2.25rem; }
+  .steps > li:last-child { padding-bottom: 0; }
+  .steps > li > p { max-width: 66ch; margin-top: .4rem; }
+  .do { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+  .do > div { padding: 1.1rem 1.25rem 1.25rem; border-radius: 10px; }
+  .do h4 { margin-bottom: .6rem; }
+  .do .gui { background: var(--tint); border: 2px solid var(--branch); }
+  .do .gui h4 { color: var(--branch); }
+  .do .cli { background: var(--ink); color: #fff; }
+  .do ol { padding-left: 1.3rem; }
+  .do li + li { margin-top: .4rem; }
+  .do p + p, .do ol + p, .do .cli p { margin-top: .7rem; }
+  .do .cli h4 + p { margin-top: 0; }
+  .btn { display: inline-block; background: var(--branch); color: #fff; border-radius: 5px; padding: 0 .5rem; font-size: .96em; line-height: 1.5; }
+  /* A click selects a whole command. The $ is decoration and is never copied. */
+  .cmd { display: block; user-select: all; -webkit-user-select: all; cursor: copy; padding: .2rem 0 .2rem 1.4rem; text-indent: -1.4rem; font-size: 1rem; line-height: 1.5; color: #fff; }
+  .cmd::before { content: "$ "; color: var(--marker); white-space: pre; }
+  .cmd:hover { background: #2a3c6d; }
+  .out { display: block; color: #b9c8e8; font-size: .92rem; line-height: 1.5; padding: .1rem 0 .5rem; white-space: pre-wrap; }
+  .tip { background: var(--marker); padding: .7rem 1rem; margin-top: 1rem; max-width: 72ch; }
+  .steps > li > .tip { margin-top: 1rem; }
+
+  /* Drawing of GitHub Desktop */
+  .app { margin-top: 2rem; }
+  .win { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; font-size: 1rem; line-height: 1.4; }
+  .tool { display: grid; grid-template-columns: 1fr 1fr 1.2fr; background: var(--ink); color: #fff; }
+  .tool > div { padding: .7rem 1rem; border-right: 1px solid #45578a; }
+  .tool > div:last-child { border: 0; }
+  .tool small { display: block; color: #b9c8e8; font-size: .88rem; }
+  .panes { display: grid; grid-template-columns: 19rem 1fr; }
+  .left { border-right: 1px solid var(--rule); }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; text-align: center; border-bottom: 1px solid var(--rule); }
+  .tabs > span { padding: .5rem; }
+  .tabs > span:first-child { font-weight: bold; box-shadow: inset 0 -4px var(--branch); }
+  .files { list-style: none; padding: .5rem 1rem 1.25rem; }
+  .files li { padding: .25rem 0; }
+  .files li::before { content: "✓"; display: inline-block; width: 1.25rem; line-height: 1.25rem; margin-right: .5rem; text-align: center; border-radius: 3px; background: var(--branch); color: #fff; font-size: .85rem; }
+  .commit { border-top: 1px solid var(--rule); padding: 1rem; }
+  .field { border: 1px solid var(--soft); border-radius: 5px; padding: .4rem .6rem; }
+  .commit .btn { display: block; text-align: center; margin-top: .6rem; padding: .35rem; }
+  .diff { font: .95rem/1.8 var(--code); padding: .5rem 0; overflow-x: auto; }
+  .diff span { display: block; padding: 0 1rem; white-space: pre; }
+  .diff .del { background: #fbdfe2; }
+  .diff .add { background: #d6f0e0; }
+  .n { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--marker); color: var(--ink); border: 2px solid var(--ink); font: bold .95rem/1 var(--guide); vertical-align: middle; }
+  .app figcaption { margin-top: .9rem; display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 2rem; font-size: 1.05rem; }
+
+  /* Good and bad messages */
+  .pair { display: grid; grid-template-columns: 1fr 1.5fr; background: var(--paper); border: 1px solid var(--rule); margin-top: 1.25rem; }
+  .pair > div { padding: 1.1rem 1.25rem; }
+  .pair > div + div { border-left: 1px solid var(--rule); }
+  .pair .weak h4 { color: var(--red); }
+  .pair .strong h4 { color: var(--main); }
+  .pair ul { padding-left: 1.2rem; margin-top: .4rem; }
+
+  /* Branch drawing */
+  .graph { background: var(--paper); border: 1px solid var(--rule); padding: 1rem; margin-top: 1.75rem; overflow-x: auto; }
+  .graph svg { display: block; width: 100%; min-width: 620px; height: auto; font: 17px var(--guide); }
+
+  /* Conflict */
+  .clash { background: var(--paper); border: 1px solid var(--rule); font: 1rem/1.75 var(--code); padding: .75rem 0; margin-top: 1rem; overflow-x: auto; }
+  .clash span { display: block; padding: 0 1rem; white-space: pre; }
+  .clash .mark { color: var(--red); font-weight: bold; }
+  .clash .mine { background: #d6f0e0; }
+  .clash .theirs { background: #e6dcf8; }
+
+  /* Problems */
+  .fix { margin-top: 2rem; border-bottom: 2px solid var(--ink); }
+  .fix details { border-top: 2px solid var(--ink); }
+  .fix summary { cursor: pointer; font-weight: bold; font-size: 1.15rem; padding: .85rem 0; }
+  .fix summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .fix details > p { max-width: 68ch; }
+  .fix details[open] { padding-bottom: 1.5rem; }
+
+  /* Cheat sheet */
+  .scroll { overflow-x: auto; margin-top: 1.75rem; background: var(--paper); border: 2px solid var(--ink); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: .6rem 1rem; border-bottom: 1px solid var(--rule); }
+  thead th { background: var(--ink); color: #fff; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  td code { user-select: all; -webkit-user-select: all; cursor: copy; }
+
+  /* Practice */
+  .check { list-style: none; padding: 0; margin-top: 1.5rem; }
+  .check label { display: flex; gap: .9rem; align-items: flex-start; padding: .6rem 0; cursor: pointer; }
+  .check input { flex: none; width: 1.4rem; height: 1.4rem; margin: .2rem 0 0; accent-color: var(--main); }
+  .check label:has(:checked) { color: var(--soft); text-decoration: line-through; }
+  .done { display: none; background: var(--main); color: #fff; padding: 1rem 1.25rem; margin-top: 1rem; font-size: 1.2rem; }
+  #practice:not(:has(.check input:not(:checked))) .done { display: block; }
+
+  @media (max-width: 900px) {
+    .bar .wrap { flex-direction: column; align-items: stretch; }
+    .switch label { flex: 1; text-align: center; }
+    html { scroll-padding-top: 7.5rem; }
+    .open { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    .do { grid-template-columns: minmax(0, 1fr); }
+    .places { grid-template-columns: 1fr; }
+    .hop::after { content: "↓"; }
+    .back { margin: 0; border-top: 3px solid var(--branch); border-radius: 18px; }
+  }
+  @media (max-width: 640px) {
+    .spine > section { padding-left: 2.6rem; }
+    .spine > section::before { left: 5px; width: 4px; }
+    .spine > section > h2::before { width: 14px; height: 14px; border-width: 4px; top: .45em; }
+    .spine > #team::after { left: 7px; width: 18px; border-width: 4px; border-left: 0; }
+    .before { margin-right: .75rem; } .after { margin-left: .75rem; }
+    .words, .pair, .panes, .app figcaption { grid-template-columns: minmax(0, 1fr); }
+    .pair > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+    .left { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .tool { grid-template-columns: 1fr; }
+    .tool > div { border-right: 0; border-bottom: 1px solid #45578a; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .bar { display: none; }
+    .do, .pair, .win, .graph { break-inside: avoid; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#idea">Idea</a>
+      <a href="#setup">Set up</a>
+      <a href="#first">First upload</a>
+      <a href="#daily">Every day</a>
+      <a href="#team">Teamwork</a>
+      <a href="#fix">Problems</a>
+      <a href="#sheet">Cheat sheet</a>
+      <a href="#practice">Practice</a>
+    </nav>
+    <fieldset class="switch">
+      <legend>Show instructions for</legend>
+      <label><input type="radio" name="show" id="show-both" checked>Both</label>
+      <label><input type="radio" name="show" id="show-gui">Desktop</label>
+      <label><input type="radio" name="show" id="show-cli">Terminal</label>
+    </fieldset>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="open">
+    <div>
+      <h1>Stop saving your project as final_v2</h1>
+      <p>Git remembers every version of your project. GitHub keeps a copy online, so a broken laptop cannot destroy your work and your team can build together.</p>
+      <p>You can use it by clicking buttons in <b>GitHub Desktop</b> or by typing commands in the <b>terminal</b>. This guide shows both. Use the switch at the top to see only one.</p>
+      <p><b>New to this?</b> Start with Desktop. Try the terminal once the steps feel familiar.</p>
+    </div>
+    <div>
+      <div class="before">
+        <h4>Without Git</h4>
+        <ul>
+          <li>udhaar_khata.zip</li>
+          <li>udhaar_khata_final.zip</li>
+          <li>udhaar_khata_final_v2.zip</li>
+          <li>udhaar_khata_REAL_final.zip</li>
+        </ul>
+      </div>
+      <div class="after">
+        <h4>With Git: one folder and its history</h4>
+        <ol class="log">
+          <li>Fix wrong total on home screen<small>Sana, today</small></li>
+          <li>Add form to record a payment<small>Ahmed, yesterday</small></li>
+          <li>Show list of customers<small>Sana, Monday</small></li>
+          <li>Initial commit<small>Sana, Sunday</small></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="spine">
+
+  <section id="idea">
+    <h2>Your code lives in three places</h2>
+    <p class="lead">Almost everything you do in Git moves work between these places. Learn this picture and the buttons and commands will make sense.</p>
+    <div class="places">
+      <div class="place"><h3>Your folder</h3><p>The files you edit in VS Code or Android Studio.</p></div>
+      <div class="hop">commit</div>
+      <div class="place"><h3>Your history</h3><p>Saved versions, stored by Git on your computer. Works without internet.</p></div>
+      <div class="hop">push</div>
+      <div class="place cloud"><h3>GitHub</h3><p>The online copy that your team and teacher can open.</p></div>
+      <p class="back"><b>pull</b> brings new work from GitHub back to your computer</p>
+    </div>
+    <dl class="words">
+      <div><dt>Git</dt><dd>The tool on your computer that records versions.</dd></div>
+      <div><dt>GitHub</dt><dd>The website that stores Git projects online.</dd></div>
+      <div><dt>Repository (repo)</dt><dd>One project folder together with its full history.</dd></div>
+      <div><dt>Commit</dt><dd>One saved version, with a short message saying what changed.</dd></div>
+      <div><dt>Push and pull</dt><dd>Push sends your commits to GitHub. Pull gets commits from GitHub.</dd></div>
+      <div><dt>Clone</dt><dd>Download a repo to your computer for the first time.</dd></div>
+      <div><dt>Branch</dt><dd>A separate line of work, so you can try things without breaking the main version.</dd></div>
+      <div><dt>Pull request (PR)</dt><dd>A request to add your branch to the main version. Your team can review it first.</dd></div>
+    </dl>
+    <p class="tip"><b>Saving is not committing, and committing is not uploading.</b> Ctrl+S saves the file. A commit saves a version. A push puts it online.</p>
+  </section>
+
+  <section id="setup">
+    <h2>Set up your computer once</h2>
+    <p class="lead">You only do this the first time you use a computer.</p>
+    <ol class="steps">
+      <li>
+        <h3>1. Create a GitHub account</h3>
+        <p>Go to <a href="https://github.com/signup">github.com/signup</a> and verify your email. Choose a username you would be happy to show an employer.</p>
+      </li>
+      <li>
+        <h3>2. Install the tool</h3>
+        <div class="do">
+          <div class="gui">
+            <h4>GitHub Desktop</h4>
+            <ol>
+              <li>Open <a href="https://desktop.github.com">desktop.github.com</a>.</li>
+              <li>Download the app for Windows or Mac and install it.</li>
+            </ol>
+            <p>Git comes with it, so there is nothing else to install.</p>
+          </div>
+          <div class="cli">
+            <h4>Terminal</h4>
+            <p>Install Git, and GitHub’s own tool, <code>gh</code>. On Windows, use PowerShell:</p>
+            <code class="cmd">winget install --id Git.Git -e</code>
+            <code class="cmd">winget install --id GitHub.cli -e</code>
+            <p>On a Mac with <a href="https://brew.sh">Homebrew</a>:</p>
+            <code class="cmd">brew install git gh</code>
+            <p>Close the terminal, open it again, and check:</p>
+            <code class="cmd">git --version</code>
+            <code class="cmd">gh --version</code>
+          </div>
+        </div>
+      </li>
+      <li>
+        <h3>3. Sign in and say who you are</h3>
+        <p>Your name and email are written on every commit. Use the same email as your GitHub account. People can see it in public repos.</p>
+        <div class="do">
+          <div class="gui">
+            <h4>GitHub Desktop</h4>
+            <ol>
+              <li>Open the app and click <span class="btn">Sign in to GitHub.com</span></li>
+              <li>Your browser opens. Sign in and allow GitHub Desktop.</li>
+              <li>Back in the app, check your name and email, then click <span class="btn">Finish</span></li>
+            </ol>
+          </div>
+          <div class="cli">
+            <h4>Terminal</h4>
+            <code class="cmd">git config --global user.name "Sana Khan"</code>
+            <code class="cmd">git config --global user.email "sana@example.com"</code>
+            <code class="cmd">git config --global pull.rebase false</code>
+            <code class="cmd">gh auth login</code>
+            <p>The third line tells Git to join your work and your team’s work by merging.</p>
+            <p>For the last one, use the arrow keys to choose GitHub.com, HTTPS, Yes, then “Login with a web browser”.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <p class="tip cli"><b>Copying commands:</b> click a command once to select all of it, then copy. Do not type the <code>$</code>. It only marks the start of a command.</p>
+  </section>
+
+  <section id="first">
+    <h2>Put your first project on GitHub</h2>
+    <p class="lead">You already have a project folder on your computer. Here it is called <code>udhaar_khata</code>. Use your own folder’s name.</p>
+    <ol class="steps">
+      <li>
+        <h3>1. Check what should stay off GitHub</h3>
+        <p>A file named <code>.gitignore</code> lists what Git must skip. Flutter creates one for you, so check that it is in your project folder. Skip build folders, which are huge and can be made again. Never upload passwords or secret keys.</p>
+      </li>
+      <li>
+        <h3>2. Turn the folder into a repo</h3>
+        <p>This starts the history and saves your first version.</p>
+        <div class="do">
+          <div class="gui">
+            <h4>GitHub Desktop</h4>
+            <ol>
+              <li>Open the <b>File</b> menu and choose <b>Add local repository</b>.</li>
+              <li>Choose your project folder.</li>
+              <li>The app says it is not a repository yet. Click <b>create a repository</b>.</li>
+              <li>Leave “Git ignore” on None if your folder already has a <code>.gitignore</code>.</li>
+              <li>Click <span class="btn">Create repository</span></li>
+            </ol>
+            <p>Desktop makes the first commit for you.</p>
+          </div>
+          <div class="cli">
+            <h4>Terminal</h4>
+            <p>Go into your project folder first:</p>
+            <code class="cmd">cd path/to/udhaar_khata</code>
+            <code class="cmd">git init -b main</code>
+            <code class="cmd">git add .</code>
+            <code class="cmd">git commit -m "Initial commit"</code>
+            <p>The dot in <code>git add .</code> means “everything in this folder”.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <h3>3. Send it to GitHub</h3>
+        <p>Private means only you and people you invite can see it. Public means anyone can.</p>
+        <div class="do">
+          <div class="gui">
+            <h4>GitHub Desktop</h4>
+            <ol>
+              <li>Click <span class="btn">Publish repository</span></li>
+              <li>Keep “Keep this code private” ticked, or untick it to make the repo public.</li>
+              <li>Click <span class="btn">Publish repository</span> again to confirm.</li>
+            </ol>
+          </div>
+          <div class="cli">
+            <h4>Terminal</h4>
+            <code class="cmd">gh repo create udhaar_khata --private --source=. --push</code>
+            <p>Write <code>--public</code> in place of <code>--private</code> to let anyone see it.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <h3>4. See it online and share it</h3>
+        <p>Open the repo on github.com and copy its link from the browser. If the repo is private, invite your teacher or team on the website: <b>Settings</b>, then <b>Collaborators</b>, then <b>Add people</b>. They must accept the invitation.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><p>Open the <b>Repository</b> menu and choose <b>View on GitHub</b>.</p></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">gh repo view --web</code></div>
+        </div>
+      </li>
+    </ol>
+
+    <h3 style="margin-top:3rem">Joining a project that is already on GitHub?</h3>
+    <p class="lead">Clone it. Do not download the ZIP, because a ZIP has no history and you cannot push from it.</p>
+    <div class="do">
+      <div class="gui">
+        <h4>GitHub Desktop</h4>
+        <ol>
+          <li>Open the <b>File</b> menu and choose <b>Clone repository</b>.</li>
+          <li>Pick the repo, or paste its link in the URL tab.</li>
+          <li>Choose where to keep it and click <span class="btn">Clone</span></li>
+        </ol>
+      </div>
+      <div class="cli">
+        <h4>Terminal</h4>
+        <code class="cmd">gh repo clone sana-khan/udhaar_khata</code>
+        <code class="cmd">cd udhaar_khata</code>
+        <p>The name is the owner’s username, a slash, then the repo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="daily">
+    <h2>Every day: pull, work, commit, push</h2>
+    <p class="lead">These four steps are most of what you will ever do. Repeat them each time you work on your project.</p>
+
+    <figure class="app gui">
+      <div class="win" role="img" aria-label="Drawing of the GitHub Desktop window. Top bar: current repository, current branch, and the fetch, pull or push button. Left: changed files, a summary box and the commit button. Right: the lines that changed.">
+        <div class="tool">
+          <div><small>Current repository</small>udhaar_khata</div>
+          <div><small>Current branch</small>main</div>
+          <div><small>Fetch, pull or push</small>Push origin <span class="n">1</span> <span class="n">4</span></div>
+        </div>
+        <div class="panes">
+          <div class="left">
+            <div class="tabs"><span>Changes <span class="n">2</span></span><span>History</span></div>
+            <ul class="files"><li>lib/home_screen.dart</li><li>lib/customer.dart</li></ul>
+            <div class="commit">
+              <div class="field"><span class="n">3</span> Fix wrong total on home screen</div>
+              <div class="btn">Commit to main</div>
+            </div>
+          </div>
+          <div class="diff">
+            <span>  double total = 0;</span>
+            <span>  for (final c in customers) {</span>
+            <span class="del">-   total = c.balance;</span>
+            <span class="add">+   total += c.balance;</span>
+            <span>  }</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <span><span class="n">1</span> Get the latest work before you start.</span>
+        <span><span class="n">2</span> Work in your editor. Changed files appear on the left. Red lines were removed, green lines were added.</span>
+        <span><span class="n">3</span> Write what you changed, then commit.</span>
+        <span><span class="n">4</span> The same button at the top now sends it to GitHub.</span>
+      </figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li>
+        <h3>1. Pull the latest work</h3>
+        <p>Do this before you write any code, even when you work alone on two computers.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><p>Click <span class="btn">Fetch origin</span> to check for new work. If the button changes to <span class="btn">Pull origin</span>, click it again.</p></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">git pull</code><samp class="out">Already up to date.</samp></div>
+        </div>
+      </li>
+      <li>
+        <h3>2. Work, then look at what changed</h3>
+        <p>Finish one small thing, save your files, and run the app to check that it works.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><p>Open the <b>Changes</b> tab. Click a file to see its changes. Untick any file you do not want in this commit.</p></div>
+          <div class="cli"><h4>Terminal</h4>
+            <code class="cmd">git status</code>
+            <samp class="out">modified:   lib/customer.dart
+modified:   lib/home_screen.dart</samp>
+            <code class="cmd">git diff</code>
+            <p>If <code>git diff</code> fills the screen, press <b>Q</b> to leave it.</p></div>
+        </div>
+      </li>
+      <li>
+        <h3>3. Commit it with a clear message</h3>
+        <p>Small commits are easier to understand and to undo.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4>
+            <ol><li>Type your message in the <b>Summary</b> box at the bottom left.</li><li>Click <span class="btn">Commit to main</span></li></ol></div>
+          <div class="cli"><h4>Terminal</h4>
+            <code class="cmd">git add .</code>
+            <code class="cmd">git commit -m "Fix wrong total on home screen"</code>
+            <p><code>git add</code> chooses the files, like the tick boxes in Desktop. To choose only one, write its name in place of the dot.</p></div>
+        </div>
+        <div class="pair">
+          <div class="weak"><h4>Weak messages</h4><ul><li>update</li><li>done</li><li>asdfgh</li><li>final changes</li></ul></div>
+          <div class="strong"><h4>Strong messages</h4><ul><li>Add form to record a payment</li><li>Fix wrong total on home screen</li><li>Remove unused login button</li></ul></div>
+        </div>
+        <p class="tip"><b>Test it:</b> your message should finish the sentence “This commit will…”.</p>
+      </li>
+      <li>
+        <h3>4. Push it to GitHub</h3>
+        <p>Until you push, your work is only on your computer. Push before you close your laptop.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><p>Click <span class="btn">Push origin</span> at the top. Refresh your repo page on github.com to see the new commit.</p></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">git push</code><samp class="out">To https://github.com/sana-khan/udhaar_khata.git
+   3f2a91c..b81d04e  main -> main</samp></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="team">
+    <h2>Work as a team with branches</h2>
+    <p class="lead">Keep <code>main</code> working at all times. Build each feature on its own branch, then merge it when it is ready. The violet line beside this section does the same: it leaves main and joins it again.</p>
+    <div class="graph">
+      <svg viewBox="0 0 820 190" role="img" aria-label="A branch called add-search leaves main, gets two commits, and joins main again through a pull request">
+        <g fill="none" stroke-width="6">
+          <path d="M20 130H800" stroke="#17693f"/>
+          <path d="M160 130C205 130 205 60 250 60H500C545 60 545 130 590 130" stroke="#6a3fb5"/>
+        </g>
+        <g fill="#17693f"><circle cx="60" cy="130" r="11"/><circle cx="160" cy="130" r="11"/><circle cx="400" cy="130" r="11"/><circle cx="590" cy="130" r="14"/><circle cx="740" cy="130" r="11"/></g>
+        <g fill="#6a3fb5"><circle cx="290" cy="60" r="11"/><circle cx="450" cy="60" r="11"/></g>
+        <g fill="#17264d" text-anchor="middle">
+          <text x="370" y="30" fill="#6a3fb5" font-weight="bold">add-search (Ahmed)</text>
+          <text x="60" y="168" fill="#17693f" font-weight="bold">main</text>
+          <text x="160" y="168">new branch</text>
+          <text x="400" y="168">Sana’s work</text>
+          <text x="590" y="168">pull request merged</text>
+        </g>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>1. Start a branch</h3>
+        <p>Pull first, so you start from the latest version. Name the branch after the feature, with no spaces.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4>
+            <ol><li>Click <b>Current branch</b> at the top, then <span class="btn">New branch</span></li><li>Type <code>add-search</code> and click <span class="btn">Create branch</span></li></ol></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">git switch main</code><code class="cmd">git pull</code><code class="cmd">git switch -c add-search</code></div>
+        </div>
+      </li>
+      <li>
+        <h3>2. Commit your work and push the branch</h3>
+        <p>Work and commit as you do every day. The first push also creates the branch on GitHub.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><p>Commit, then click <span class="btn">Publish branch</span></p></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">git add .</code><code class="cmd">git commit -m "Add search to customer list"</code><code class="cmd">git push -u origin add-search</code><p>After this first time, <code>git push</code> is enough.</p></div>
+        </div>
+      </li>
+      <li>
+        <h3>3. Open a pull request</h3>
+        <p>Say what you changed and how to test it. Then ask a teammate to look.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><ol><li>Open the <b>Branch</b> menu and choose <b>Create pull request</b>.</li><li>Your browser opens. Write a title and description.</li><li>Click <span class="btn">Create pull request</span></li></ol></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">gh pr create</code><p>Answer the questions it asks. To write it in the browser instead:</p><code class="cmd">gh pr create --web</code></div>
+        </div>
+      </li>
+      <li>
+        <h3>4. Merge it and update your computer</h3>
+        <p>When your teammate agrees, open the pull request on github.com. Click <b>Merge pull request</b>, then <b>Confirm merge</b>. Everyone then gets the new <code>main</code>:</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><ol><li>Click <b>Current branch</b> and choose <b>main</b>.</li><li>Click <span class="btn">Fetch origin</span>, then <span class="btn">Pull origin</span></li></ol></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">git switch main</code><code class="cmd">git pull</code></div>
+        </div>
+      </li>
+    </ol>
+
+    <h3 style="margin-top:3rem" id="conflict">“Merge conflict” is a question, not a disaster</h3>
+    <p class="lead">It appears when two people change the same lines. Git cannot decide which to keep, so it asks you. If your pull request says it has conflicts, first bring the latest <code>main</code> into your branch:</p>
+    <div class="do">
+      <div class="gui"><h4>GitHub Desktop</h4><p>Stay on your branch. Click <span class="btn">Fetch origin</span>, then open the <b>Branch</b> menu and choose <b>Update from main</b>.</p></div>
+      <div class="cli"><h4>Terminal</h4><code class="cmd">git switch add-search</code><code class="cmd">git pull origin main</code></div>
+    </div>
+    <p style="margin-top:1rem;max-width:66ch">Git marks each conflict in the file like this:</p>
+    <div class="clash" role="img" aria-label="Conflict markers around two versions of the same line: your version, Text Customers, and the other version, Text My customers">
+      <span class="mark">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+      <span class="mine">title: Text('Customers'),        your version</span>
+      <span class="mark">=======</span>
+      <span class="theirs">title: Text('My customers'),     the other version</span>
+      <span class="mark">&gt;&gt;&gt;&gt;&gt;&gt;&gt; main</span>
+    </div>
+    <p style="margin-top:1rem;max-width:66ch">Open the file. Keep the lines you want and delete the three marker lines. Save, run the app, then finish:</p>
+    <div class="do">
+      <div class="gui"><h4>GitHub Desktop</h4><p>Desktop lists the files with conflicts and can open them in your editor. When every file is fixed, click <span class="btn">Continue merge</span>, then push.</p></div>
+      <div class="cli"><h4>Terminal</h4><code class="cmd">git add .</code><code class="cmd">git commit -m "Merge main into add-search"</code><code class="cmd">git push</code><p>Want to stop and go back to before the merge?</p><code class="cmd">git merge --abort</code></div>
+    </div>
+    <p class="tip"><b>Fewer conflicts:</b> pull often, keep branches short, and tell your team which screen you are working on.</p>
+  </section>
+
+  <section id="fix">
+    <h2>Something went wrong?</h2>
+    <p class="lead">Read the message first. Git often tells you what to do next. Work you have committed is hard to lose. Click a problem to see the fix.</p>
+    <div class="fix">
+      <details open>
+        <summary>My push was rejected</summary>
+        <p>GitHub has commits that you do not have yet. Pull them, then push again.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><p>Click <span class="btn">Fetch</span>, then <span class="btn">Pull origin</span>, then <span class="btn">Push origin</span></p></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">git pull</code><code class="cmd">git push</code></div>
+        </div>
+      </details>
+      <details>
+        <summary>I want to throw away my changes to a file</summary>
+        <p><b>Be careful:</b> this puts the file back to your last commit. In the terminal, the changes cannot be recovered.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><p>In the <b>Changes</b> tab, right-click the file and choose <b>Discard changes</b>. Desktop moves the old copy to your Recycle Bin or Trash.</p></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">git restore lib/home_screen.dart</code></div>
+        </div>
+      </details>
+      <details>
+        <summary>I committed too early and have not pushed</summary>
+        <p>Undo the commit. Your changes stay in your files, so you can fix them and commit again.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><p>Click <span class="btn">Undo</span> below the commit button.</p></div>
+          <div class="cli"><h4>Terminal</h4><code class="cmd">git reset --soft HEAD~1</code></div>
+        </div>
+      </details>
+      <details>
+        <summary>I already pushed a bad commit</summary>
+        <p>Revert it. This adds a new commit that does the opposite, so your team’s history stays safe.</p>
+        <div class="do">
+          <div class="gui"><h4>GitHub Desktop</h4><p>In the <b>History</b> tab, right-click the commit and choose <b>Revert changes in commit</b>. Then push.</p></div>
+          <div class="cli"><h4>Terminal</h4><p>Find the commit’s short code, then use it in place of <code>b81d04e</code>:</p><code class="cmd">git log --oneline</code><code class="cmd">git revert --no-edit b81d04e</code><code class="cmd">git push</code></div>
+        </div>
+      </details>
+      <details>
+        <summary>I uploaded a password or secret key</summary>
+        <p>Change that password or key immediately, on the service it belongs to. Deleting the file is not enough, because the old version is still in the history. Then add the file’s name to <code>.gitignore</code> and tell your teacher.</p>
+      </details>
+      <details class="cli">
+        <summary>“fatal: not a git repository”</summary>
+        <p>Your terminal is in the wrong folder. Use <code>cd</code> to go into your project folder, then try again. In VS Code, open the project and use its built-in terminal, which starts in the right place.</p>
+      </details>
+      <details class="cli">
+        <summary>GitHub does not accept my password in the terminal</summary>
+        <p>GitHub no longer accepts account passwords for Git commands. Sign in through your browser instead:</p>
+        <div class="do"><div><code class="cmd" style="background:var(--ink);padding:.7rem 1rem .7rem 2.4rem">gh auth login</code></div></div>
+      </details>
+      <details class="cli">
+        <summary>A strange text screen opened and I cannot leave</summary>
+        <p>If you see a colon <code>:</code> at the bottom, press <b>Q</b>. If you are in the Vim editor, press <b>Esc</b>, type <code>:wq</code> to save or <code>:q!</code> to leave without saving, and press <b>Enter</b>.</p>
+      </details>
+      <details>
+        <summary>Git says there is nothing to commit, but I changed a file</summary>
+        <p>Save the file in your editor first. If it still does not appear, check that you are in the right repo and that the file is not listed in <code>.gitignore</code>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="sheet">
+    <h2>Cheat sheet</h2>
+    <p class="lead">Print this part or keep it open while you work.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Cheat sheet table">
+      <table>
+        <thead><tr><th scope="col">I want to…</th><th scope="col" class="gui">GitHub Desktop</th><th scope="col" class="cli">Terminal</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Download a repo</th><td class="gui">File, Clone repository</td><td class="cli"><code>gh repo clone owner/repo</code></td></tr>
+          <tr><th scope="row">Get the latest work</th><td class="gui">Fetch origin, Pull origin</td><td class="cli"><code>git pull</code></td></tr>
+          <tr><th scope="row">See what changed</th><td class="gui">Changes tab</td><td class="cli"><code>git status</code></td></tr>
+          <tr><th scope="row">Choose files</th><td class="gui">Tick the files</td><td class="cli"><code>git add .</code></td></tr>
+          <tr><th scope="row">Save a version</th><td class="gui">Commit to main</td><td class="cli"><code>git commit -m "Message"</code></td></tr>
+          <tr><th scope="row">Upload it</th><td class="gui">Push origin</td><td class="cli"><code>git push</code></td></tr>
+          <tr><th scope="row">See old versions</th><td class="gui">History tab</td><td class="cli"><code>git log --oneline</code></td></tr>
+          <tr><th scope="row">Start a branch</th><td class="gui">Current branch, New branch</td><td class="cli"><code>git switch -c name</code></td></tr>
+          <tr><th scope="row">Change branch</th><td class="gui">Current branch, choose one</td><td class="cli"><code>git switch name</code></td></tr>
+          <tr><th scope="row">Open a pull request</th><td class="gui">Branch, Create pull request</td><td class="cli"><code>gh pr create</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Now try it yourself</h2>
+    <p class="lead">Use a new folder that does not matter, so you can make mistakes safely. Tick each step as you finish. The ticks are not saved if you close the page.</p>
+    <ul class="check">
+      <li><label><input type="checkbox"><span>Create a folder called <code>git-practice</code> with a file <code>about-me.txt</code> inside. Write your name in it.</span></label></li>
+      <li><label><input type="checkbox"><span>Turn the folder into a repo and send it to GitHub.</span></label></li>
+      <li><label><input type="checkbox"><span>Add your favourite app to the file. Commit it with a clear message and push.</span></label></li>
+      <li><label><input type="checkbox"><span>Find both of your commits on github.com.</span></label></li>
+      <li><label><input type="checkbox"><span>Create a branch called <code>add-goal</code>. Write one goal for this course, commit, and push the branch.</span></label></li>
+      <li><label><input type="checkbox"><span>Open a pull request and merge it.</span></label></li>
+      <li><label><input type="checkbox"><span>Go back to <code>main</code>, pull, and check that your goal is there.</span></label></li>
+    </ul>
+    <p class="done" role="status"><b>You did it.</b> You have now used the same steps that professional teams use every day. Put your real project on GitHub next.</p>
+  </section>
+
+  </div>
+</main>
+</body>
+</html>

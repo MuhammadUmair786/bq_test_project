@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDLC for beginners: how software gets made</title>
+<style>
+  /* One class chat app travels through the whole cycle. White message bubbles always show what a phase produces. */
+  :root {
+    --pine: #0c4240;
+    --ink: #142f2e;
+    --soft: #48615f;
+    --tray: #e3eeeb;
+    --line: #a9c3bd;
+    --white: #ffffff;
+    --mustard: #f7c948;
+    --tomato: #b8321f;
+    --head: Rockwell, "Roboto Slab", "Rockwell Nova", "Courier Prime", Georgia, serif;
+    --body: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --code: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; color-scheme: light; }
+  body { margin: 0; background: var(--tray); color: var(--ink); font: 1.125rem/1.6 var(--body); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.15; text-wrap: balance; }
+  h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+  h3 { font-size: 1.35rem; }
+  h4 { font-size: 1.05rem; line-height: 1.4; }
+  a { color: inherit; text-underline-offset: .2em; }
+  ul, ol { padding-left: 1.3rem; }
+  li + li { margin-top: .35rem; }
+  code { font-family: var(--code); font-size: .88em; }
+  :focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 1.25rem; }
+  .lead { max-width: 64ch; margin-top: .9rem; color: var(--soft); }
+  .block { padding-block: 5rem 0; }
+
+  nav { position: sticky; top: 0; z-index: 5; background: var(--pine); color: var(--white); }
+  nav .wrap { display: flex; gap: 1.6rem; overflow-x: auto; padding-block: .8rem; font-size: 1rem; }
+  nav a { white-space: nowrap; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav a:focus-visible, .hero a:focus-visible, footer a:focus-visible { outline-color: var(--mustard); }
+
+  /* Opening */
+  .hero { background: var(--pine); color: var(--white); padding-block: 3rem 4rem; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .hero p { margin-top: 1.2rem; max-width: 46ch; }
+  .loop { width: 100%; max-width: 500px; justify-self: center; display: block; }
+  .loop .ring { fill: none; stroke: #5d8a85; stroke-width: 3; }
+  .loop .tip { fill: #a5c8c2; }
+  .loop .again { fill: none; stroke: var(--mustard); stroke-width: 5; }
+  .loop .tip.back { fill: var(--mustard); }
+  .loop circle.stop { fill: var(--white); }
+  .loop text { font-family: var(--body); text-anchor: middle; font-size: 19px; font-weight: 600; fill: var(--ink); }
+  .loop .n { font-family: var(--head); font-size: 22px; font-weight: 700; }
+  .loop .mid { fill: var(--white); font-family: var(--head); font-size: 25px; }
+  .loop .mid.small { font-family: var(--body); font-size: 18px; font-weight: 400; }
+  .loop a:hover .stop, .loop a:focus-visible .stop { fill: var(--mustard); }
+
+  /* Why */
+  .stories { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; background: var(--white); border: 1px solid var(--line); }
+  .stories > div { padding: 1.75rem; }
+  .stories > div + div { border-left: 1px solid var(--line); }
+  .stories ol { margin-top: .9rem; }
+  .stories p { margin-top: 1rem; font-weight: 600; }
+
+  .example { margin-top: 2.5rem; padding: 1.5rem 1.75rem; background: var(--mustard); }
+  .example p { margin-top: .5rem; max-width: 72ch; }
+
+  /* Phases */
+  .phase { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3.5rem; padding-block: 3.5rem; border-bottom: 2px solid var(--pine); }
+  .phase:first-of-type { margin-top: 1.5rem; }
+  .phase > header { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 0 1.25rem; align-items: center; }
+  .num { grid-row: span 2; width: 4.2rem; height: 4.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--white); font: 700 2rem/1 var(--head); padding-top: .3rem; }
+  .phase header h3 { font-size: 1.9rem; }
+  .phase header p { color: var(--soft); }
+  .phase .text > * + * { margin-top: 1rem; }
+  .phase .text h4 + * { margin-top: .3rem; }
+  .oops { border-left: 5px solid var(--tomato); padding-left: 1rem; }
+  .oops b { color: var(--tomato); }
+  .ready { border-left: 5px solid var(--pine); padding-left: 1rem; }
+
+  /* Message bubble: the thing a phase produces */
+  .ticket { position: relative; align-self: start; min-width: 0; background: var(--white); padding: 1.6rem; border-radius: 0 1.4rem 1.4rem 1.4rem; }
+  .ticket::before { content: ""; position: absolute; top: 0; left: -14px; width: 15px; height: 20px; background: var(--white); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  .ticket figcaption { font: 700 1.1rem/1.35 var(--head); padding-bottom: .7rem; margin-bottom: 1rem; border-bottom: 2px dashed var(--line); }
+  .ticket > * + * { margin-top: .9rem; }
+  .ticket figcaption + * { margin-top: 0; }
+  .ticket mark { background: var(--mustard); color: inherit; padding: 0 .2em; }
+  dl.facts { display: grid; grid-template-columns: 7rem 1fr; gap: .5rem 1rem; }
+  dl.facts dt { font-weight: 600; }
+  pre { margin: 0; font: .95rem/1.6 var(--code); overflow-x: auto; }
+  pre code { font-size: inherit; }
+  pre .bad { background: #fbd9d3; }
+  pre .good { background: #cfeadb; }
+
+  .design { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .phone { width: 13rem; flex: none; display: flex; flex-direction: column; gap: .55rem; border: 3px solid var(--ink); border-radius: 1.3rem; padding: 1rem .75rem; font-size: .9rem; line-height: 1.35; }
+  .phone b { padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  .phone p { max-width: 88%; padding: .45rem .6rem; background: var(--tray); border-radius: 0 .7rem .7rem .7rem; }
+  .phone p.me { align-self: flex-end; background: var(--pine); color: var(--white); border-radius: .7rem 0 .7rem .7rem; }
+  .phone .menu { align-self: flex-end; }
+  .phone .field { margin-top: .6rem; padding: .4rem .7rem; border: 1px solid var(--soft); border-radius: 1rem; color: var(--soft); }
+  .design > div:last-child { flex: 1 1 11rem; font-size: 1rem; }
+  .design ul { margin: .3rem 0 0; }
+
+  /* Tables */
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--line); }
+  thead th { border-bottom: 2px solid var(--pine); }
+  .panel { margin-top: 2rem; background: var(--white); border: 1px solid var(--line); padding: 1rem 1.6rem 1.4rem; }
+  .panel table { min-width: 620px; }
+  .ticket table { font-size: 1rem; }
+  .fail { color: var(--tomato); font-weight: 700; }
+  .pass { color: #14603f; font-weight: 700; }
+
+  /* Models */
+  .model { display: grid; grid-template-columns: 1fr 1.7fr; gap: 1rem 3rem; padding-block: 2.25rem; border-bottom: 1px solid var(--line); }
+  .model p + p { margin-top: .7rem; }
+  .bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; min-width: 520px; font-size: .92rem; font-weight: 600; line-height: 1.3; margin-bottom: 1rem; }
+  .bar > span { background: var(--pine); color: var(--white); padding: .8rem .5rem; text-align: center; }
+  .bar > .ship { background: var(--mustard); color: var(--ink); }
+  .s1 { grid-column: span 1; } .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; }
+  .advice { margin-top: 2rem; max-width: 70ch; font-size: 1.2rem; }
+
+  /* Your project */
+  .plan { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: start; }
+  .plan .panel table { min-width: 0; }
+  .panel h3 { margin: .5rem 0 .6rem; }
+  .check { list-style: none; padding: 0; }
+  .check label { display: flex; gap: .75rem; padding: .3rem 0; cursor: pointer; }
+  .check input { flex: none; width: 1.25rem; height: 1.25rem; margin: .3rem 0 0; accent-color: var(--pine); }
+  .check input:checked + span { color: var(--soft); text-decoration: line-through; }
+
+  /* Quiz and glossary */
+  .quiz { margin-top: 2rem; }
+  details { background: var(--white); border: 1px solid var(--line); }
+  details + details { border-top: 0; }
+  summary { padding: 1rem 1.4rem; cursor: pointer; font-weight: 600; }
+  summary:hover { background: #f3f8f6; }
+  details[open] summary { border-bottom: 1px dashed var(--line); }
+  details p { padding: 1rem 1.4rem 1.2rem; max-width: 72ch; }
+  .words { margin-top: 2rem; columns: 2; column-gap: 3.5rem; }
+  .words div { break-inside: avoid; padding-bottom: 1.1rem; }
+  .words dt { font-weight: 700; }
+
+  footer { margin-top: 5rem; padding-block: 3rem; background: var(--pine); color: var(--white); }
+  footer p { max-width: 60ch; }
+  footer p + p { margin-top: .8rem; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .phase, .model, .plan { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding-block: 2.25rem 3rem; }
+    .block { padding-top: 3.75rem; }
+    .phase { padding-block: 2.75rem; }
+    .plan { gap: 0; }
+  }
+  @media (max-width: 600px) {
+    .stories { grid-template-columns: minmax(0, 1fr); }
+    .stories > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .words { columns: 1; }
+    .num { width: 3.4rem; height: 3.4rem; font-size: 1.6rem; }
+    .phase header h3 { font-size: 1.6rem; }
+    .ticket { padding-inline: 1.2rem; border-radius: 1.4rem; }
+    .ticket::before { display: none; }
+    .panel { padding-inline: 1rem; }
+    .plan table { font-size: 1rem; }
+    .plan th, .plan td { padding-right: .7rem; }
+    dl.facts { grid-template-columns: 1fr; gap: 0; }
+    dl.facts dd { margin-bottom: .7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    nav { display: none; }
+    .hero, footer { background: #fff; color: #000; }
+    .loop .mid { fill: #000; }
+    .loop circle.stop { stroke: #000; }
+    .ticket { border: 1px solid #888; }
+    .ticket::before { display: none; }
+    .ticket, .panel, .model, .stories, details { break-inside: avoid; }
+    .num, .bar > span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .block { padding-top: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Guide sections">
+  <div class="wrap">
+    <a href="#why">Why it exists</a>
+    <a href="#phases">The seven phases</a>
+    <a href="#models">Models</a>
+    <a href="#project">Your project</a>
+    <a href="#quiz">Test yourself</a>
+    <a href="#words">Word list</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>How software gets made, from idea to update</h1>
+      <p>SDLC stands for <strong>software development life cycle</strong>. It is the set of steps a team follows to turn an idea into working software, and then keep it working.</p>
+      <p>You don't need any experience to read this guide. We will take one mobile app through every step, and you will see what each step produces.</p>
+      <p>Follow the circle from 1 to 7. The yellow arrow is why it is called a cycle: when people use your app, they give you the next idea.</p>
+    </div>
+    <svg class="loop" viewBox="0 0 480 480" role="group" aria-label="The seven phases drawn as a circle. Select one to jump to it.">
+      <circle class="ring" cx="240" cy="240" r="180"/>
+      <path class="again" d="M99.3 127.8A180 180 0 0 1 240 60"/>
+      <g class="tips">
+        <path class="tip" d="M233 50l16 10-16 10z" transform="rotate(25.71 240 240)"/>
+        <path class="tip" d="M233 50l16 10-16 10z" transform="rotate(77.14 240 240)"/>
+        <path class="tip" d="M233 50l16 10-16 10z" transform="rotate(128.57 240 240)"/>
+        <path class="tip" d="M233 50l16 10-16 10z" transform="rotate(180 240 240)"/>
+        <path class="tip" d="M233 50l16 10-16 10z" transform="rotate(231.43 240 240)"/>
+        <path class="tip" d="M233 50l16 10-16 10z" transform="rotate(282.86 240 240)"/>
+        <path class="tip back" d="M230 45l24 15-24 15z" transform="rotate(334.29 240 240)"/>
+      </g>
+      <a href="#plan"><circle class="stop" cx="240" cy="60" r="50"/><text class="n" x="240" y="54">1</text><text x="240" y="78">Plan</text></a>
+      <a href="#analyse"><circle class="stop" cx="380.7" cy="127.8" r="50"/><text class="n" x="380.7" y="122">2</text><text x="380.7" y="146">Analyse</text></a>
+      <a href="#design"><circle class="stop" cx="415.5" cy="280.1" r="50"/><text class="n" x="415.5" y="274">3</text><text x="415.5" y="298">Design</text></a>
+      <a href="#build"><circle class="stop" cx="318.1" cy="402.2" r="50"/><text class="n" x="318.1" y="396">4</text><text x="318.1" y="420">Build</text></a>
+      <a href="#test"><circle class="stop" cx="161.9" cy="402.2" r="50"/><text class="n" x="161.9" y="396">5</text><text x="161.9" y="420">Test</text></a>
+      <a href="#release"><circle class="stop" cx="64.5" cy="280.1" r="50"/><text class="n" x="64.5" y="274">6</text><text x="64.5" y="298">Release</text></a>
+      <a href="#maintain"><circle class="stop" cx="99.3" cy="127.8" r="50"/><text class="n" x="99.3" y="122">7</text><text x="99.3" y="146">Maintain</text></a>
+      <text class="mid" x="240" y="236">One app,</text>
+      <text class="mid" x="240" y="266">seven phases</text>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="why" class="block">
+    <h2>Why not just start coding?</h2>
+    <p class="lead">Two students want to build the same mobile app: a group chat for their class. They have the same skills and the same three weeks.</p>
+    <div class="stories">
+      <div>
+        <h3>Ali starts coding tonight</h3>
+        <ol>
+          <li>Spends a week on a beautiful login screen.</li>
+          <li>Learns that students wanted a separate chat for each subject.</li>
+          <li>Changes the database, and three screens break.</li>
+          <li>Shows it to a teacher, who asks, "How do I remove a message?"</li>
+        </ol>
+        <p>Three weeks later, nobody can send a message.</p>
+      </div>
+      <div>
+        <h3>Sara asks questions first</h3>
+        <ol>
+          <li>Talks to one teacher and five students.</li>
+          <li>Writes down six things the app must do.</li>
+          <li>Sketches four screens on paper, and the teacher corrects one.</li>
+          <li>Builds, tests, and lets one class try it.</li>
+        </ol>
+        <p>Three weeks later, the class is chatting.</p>
+      </div>
+    </div>
+    <p class="lead">Sara isn't a better programmer. She found her mistakes while they were still words and pencil lines, which are much easier to change than code.</p>
+
+    <div class="example">
+      <h3>The app we will follow: ClassChat</h3>
+      <p>ClassChat is a mobile app where every subject has its own group chat. It is built with Flutter and Firebase, but the steps are the same for any technology. Watch one small rule, <strong>"you can edit a message for 15 minutes"</strong>, as it moves through all seven phases. You may know a rule like this from chat apps on your own phone.</p>
+    </div>
+  </section>
+
+  <section id="phases" class="block">
+    <h2>The seven phases</h2>
+    <p class="lead">Some books list five phases and some list six, because they join a few together. The work is the same. For each phase, look at the white message bubble: it shows what you should be holding when the phase ends.</p>
+
+    <article class="phase" id="plan">
+      <header><span class="num">1</span><h3>Plan</h3><p>Is this worth building, and can we finish it?</p></header>
+      <div class="text">
+        <p>You agree on the problem, the people who have it, and the limits you must work within: time, money and skills. Checking whether the project is possible at all is called a <strong>feasibility study</strong>.</p>
+        <h4>What you do</h4>
+        <ul>
+          <li>Describe the problem in one or two sentences.</li>
+          <li>Name who will use it and who must approve it.</li>
+          <li>Decide what you will build and what you will <em>not</em>. This is your <strong>scope</strong>.</li>
+          <li>List what could go wrong, and what you would do about it.</li>
+        </ul>
+        <p class="oops"><b>Common mistake:</b> planning a dream. If you have three weeks, plan for two and keep one spare.</p>
+        <p class="ready"><b>Move on when</b> you can explain the project to a friend in under a minute.</p>
+      </div>
+      <figure class="ticket">
+        <figcaption>You produce: a project plan</figcaption>
+        <dl class="facts">
+          <dt>Problem</dt><dd>One big class group mixes every subject, so homework messages get lost.</dd>
+          <dt>Users</dt><dd>30 students, and their teacher Ms. Sana.</dd>
+          <dt>Goal</dt><dd>One chat for each subject, on Android phones.</dd>
+          <dt>Not now</dt><dd>Voice calls, video, stickers, iPhone version.</dd>
+          <dt>Time</dt><dd>4 weeks, 3 people.</dd>
+          <dt>Tools</dt><dd>Flutter and Firebase, which the team already knows.</dd>
+          <dt>Risk</dt><dd><mark>People could change old messages and cause confusion.</mark> Ask Ms. Sana what is fair.</dd>
+        </dl>
+      </figure>
+    </article>
+
+    <article class="phase" id="analyse">
+      <header><span class="num">2</span><h3>Analyse</h3><p>What exactly must it do?</p></header>
+      <div class="text">
+        <p>You turn a loose idea into a list of clear statements called <strong>requirements</strong>. You get them by talking to people and watching how they work today.</p>
+        <h4>There are two kinds</h4>
+        <ul>
+          <li><strong>Functional:</strong> what the app does. "A student can send a photo."</li>
+          <li><strong>Non-functional:</strong> how well it does it. "A chat opens in under 2 seconds."</li>
+        </ul>
+        <p>The full document is often called an <strong>SRS</strong>, short for software requirements specification. For a student project, one page is enough.</p>
+        <p class="oops"><b>Common mistake:</b> words you can't check. "Fast" and "easy to use" mean something different to everyone. Use numbers.</p>
+        <p class="ready"><b>Move on when</b> you could answer yes or no to "does the app do this?" for every line.</p>
+      </div>
+      <figure class="ticket">
+        <figcaption>You produce: a requirements list</figcaption>
+        <div>
+          <h4>Functional</h4>
+          <ul>
+            <li>A student can open a chat for each subject.</li>
+            <li>A student can send text up to 500 characters.</li>
+            <li><mark>A sender can edit a message until 15 minutes after sending it.</mark></li>
+            <li>The teacher can remove any message.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Non-functional</h4>
+          <ul>
+            <li>A new message arrives in under 2 seconds on school Wi-Fi.</li>
+            <li>Only members of the class can read its chats.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>The same need as a user story</h4>
+          <p>As a <strong>student</strong>, I want to <strong>edit a message I just sent</strong>, so that <strong>I can fix a mistake</strong>.</p>
+        </div>
+      </figure>
+    </article>
+
+    <article class="phase" id="design">
+      <header><span class="num">3</span><h3>Design</h3><p>How will it look, and how will it work inside?</p></header>
+      <div class="text">
+        <p>Design is more than colours. You decide what screens exist, what data you store, and how the parts talk to each other. Paper is fine.</p>
+        <h4>What you do</h4>
+        <ul>
+          <li>Sketch every screen. A rough sketch is called a <strong>wireframe</strong>.</li>
+          <li>Draw arrows to show which button leads where.</li>
+          <li>List the data: what is a message made of?</li>
+          <li>Choose your tools, such as Flutter for the app and Firebase for the data.</li>
+        </ul>
+        <p class="oops"><b>Common mistake:</b> sketching only the happy path. Also draw the empty chat, the loading screen and the "no internet" screen.</p>
+        <p class="ready"><b>Move on when</b> every requirement has a place in your sketches. Check them one by one.</p>
+      </div>
+      <figure class="ticket">
+        <figcaption>You produce: sketches and a data plan</figcaption>
+        <div class="design">
+          <div class="phone">
+            <b>Physics</b>
+            <p>Which page is the homework?</p>
+            <p class="me">Page 24, questions 1 to 5</p>
+            <span class="menu"><mark>Edit</mark> &nbsp; Copy</span>
+            <span class="field">Write a message</span>
+          </div>
+          <div>
+            <h4>A message has</h4>
+            <ul>
+              <li>text</li>
+              <li>sender</li>
+              <li>subject chat</li>
+              <li>time sent</li>
+              <li>edited: yes or no</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>After 15 minutes:</strong> the Edit option disappears.</p>
+        <p><strong>How it connects:</strong> the app saves each message in Firebase, and Firebase sends it to everyone in that chat.</p>
+      </figure>
+    </article>
+
+    <article class="phase" id="build">
+      <header><span class="num">4</span><h3>Build</h3><p>Can we make the plan real?</p></header>
+      <div class="text">
+        <p>Now you write code. It is also called <strong>implementation</strong> or simply development. If the first three phases went well, you spend your energy on <em>how</em> to write it, not on wondering what to write.</p>
+        <h4>What you do</h4>
+        <ul>
+          <li>Split the work into tasks that take a day or less.</li>
+          <li>Build one complete feature before starting the next.</li>
+          <li>Save your work with <strong>Git</strong>, in small commits with clear messages.</li>
+          <li>Ask a teammate to read your code. This is a <strong>code review</strong>.</li>
+        </ul>
+        <p class="oops"><b>Common mistake:</b> five half-built screens. One feature that works from start to finish is worth more.</p>
+        <p class="ready"><b>Move on when</b> the feature runs on a real phone, not only on your computer.</p>
+      </div>
+      <figure class="ticket">
+        <figcaption>You produce: working code</figcaption>
+        <p>Here is our 15-minute rule in Dart. It has a mistake in it. Can you see it before you reach phase 5?</p>
+<pre tabindex="0" aria-label="Dart code"><code>// Editing stops 15 minutes after sending.
+bool canEdit(DateTime sentAt, DateTime now) {
+  final age = now.difference(sentAt);
+  return age.inMinutes &lt;= 15;
+}</code></pre>
+        <p><strong>Hint:</strong> <code>inMinutes</code> gives whole minutes and ignores the extra seconds.</p>
+        <div>
+          <h4>Saved in Git as</h4>
+          <p><code>Stop editing after 15 minutes</code></p>
+        </div>
+      </figure>
+    </article>
+
+    <article class="phase" id="test">
+      <header><span class="num">5</span><h3>Test</h3><p>Does it do what we promised?</p></header>
+      <div class="text">
+        <p>You compare the app with the requirements from phase 2, and you try to break it. A difference between what should happen and what does happen is a <strong>bug</strong>.</p>
+        <h4>Four levels, from small to large</h4>
+        <ul>
+          <li><strong>Unit test:</strong> one function on its own.</li>
+          <li><strong>Integration test:</strong> parts working together, such as the app and Firebase.</li>
+          <li><strong>System test:</strong> the whole app, used like a real person would.</li>
+          <li><strong>Acceptance test:</strong> the customer tries it and says yes or no.</li>
+        </ul>
+        <p class="oops"><b>Common mistake:</b> testing only 1 minute and 1 hour. Bugs hide at the edges, so test right at 15 minutes too.</p>
+        <p class="ready"><b>Move on when</b> every requirement has been tried and no serious bug is left.</p>
+      </div>
+      <figure class="ticket">
+        <figcaption>You produce: test results and fixes</figcaption>
+        <table>
+          <thead><tr><th>Message age</th><th>Edit should be</th><th>App says</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>14 min 59&nbsp;s</td><td>Allowed</td><td>Allowed</td><td class="pass">Pass</td></tr>
+            <tr><td>15 min 0&nbsp;s</td><td>Blocked</td><td>Allowed</td><td class="fail">Fail</td></tr>
+            <tr><td>15 min 59&nbsp;s</td><td>Blocked</td><td>Allowed</td><td class="fail">Fail</td></tr>
+            <tr><td>16 min 0&nbsp;s</td><td>Blocked</td><td>Blocked</td><td class="pass">Pass</td></tr>
+          </tbody>
+        </table>
+        <p>At 15 minutes 59 seconds, <code>inMinutes</code> is still 15, so editing stays open almost a minute too long. Removing one character fixes it:</p>
+<pre tabindex="0" aria-label="The fix"><code><span class="bad">- return age.inMinutes &lt;= 15;</span>
+<span class="good">+ return age.inMinutes &lt; 15;</span></code></pre>
+      </figure>
+    </article>
+
+    <article class="phase" id="release">
+      <header><span class="num">6</span><h3>Release</h3><p>How do we get it to people safely?</p></header>
+      <div class="text">
+        <p>You move the app from your computer to its users, often through Google Play or the App Store. This is also called <strong>deployment</strong>. The live version that real people use is called <strong>production</strong>.</p>
+        <h4>What you do</h4>
+        <ul>
+          <li>Give the version a number, such as 1.0.0.</li>
+          <li>Let a small group use it first. This is a <strong>beta</strong> or pilot.</li>
+          <li>Write short instructions for the users.</li>
+          <li>Plan for trouble. Going back to the old version is a <strong>rollback</strong>. Phones can't easily go back, so app teams usually send a quick fix called a <strong>hotfix</strong>.</li>
+        </ul>
+        <p class="oops"><b>Common mistake:</b> releasing the night before the deadline. App stores also review apps before they go live, and that can take days.</p>
+        <p class="ready"><b>Move on when</b> real users can install and open the app without your help.</p>
+      </div>
+      <figure class="ticket">
+        <figcaption>You produce: a live version</figcaption>
+        <h4>ClassChat 1.0.0</h4>
+        <ul>
+          <li>A separate chat for every subject</li>
+          <li>Send text messages up to 500 characters</li>
+          <li><mark>Edit a message for 15 minutes</mark></li>
+        </ul>
+        <dl class="facts">
+          <dt>Week 1</dt><dd>Beta with 5 students. Watch for crashes.</dd>
+          <dt>Week 2</dt><dd>The whole class, if the beta goes well.</dd>
+          <dt>Later</dt><dd>Other classes, through Google Play.</dd>
+          <dt>If it fails</dt><dd>Stop the rollout, fix the problem and release 1.0.1.</dd>
+        </dl>
+      </figure>
+    </article>
+
+    <article class="phase" id="maintain">
+      <header><span class="num">7</span><h3>Maintain</h3><p>What needs fixing, and what comes next?</p></header>
+      <div class="text">
+        <p>People use your app in ways you never imagined. You fix problems, keep it running on new phones, and collect ideas. For successful software, this is the longest phase of all.</p>
+        <h4>Four kinds of maintenance</h4>
+        <ul>
+          <li><strong>Corrective:</strong> fix a bug someone found.</li>
+          <li><strong>Adaptive:</strong> keep up with change, such as a new Android version.</li>
+          <li><strong>Perfective:</strong> improve something or add a feature.</li>
+          <li><strong>Preventive:</strong> tidy the code before it causes trouble.</li>
+        </ul>
+        <p class="oops"><b>Common mistake:</b> adding every request at once. Write them all down, then choose the most useful one.</p>
+        <p class="ready"><b>Then</b> take the best request back to <a href="#plan">phase 1</a>. That is the cycle.</p>
+      </div>
+      <figure class="ticket">
+        <figcaption>You produce: updates, and the next idea</figcaption>
+        <p><strong>Message from Ms. Sana:</strong> "I now give short quizzes in the chat. Some students post an answer, see the right one, and then edit theirs. Can you stop that?"</p>
+        <p>The code has no bug here. The rule was right in phase 2, and then people started using the app in a new way.</p>
+        <div>
+          <h4>New requirement for version 1.1.0</h4>
+          <p><mark>The teacher can turn off editing during a quiz.</mark></p>
+        </div>
+        <p>It needs a plan, a new button, code, a test and a release. We go around again, and this time the circle is smaller.</p>
+      </figure>
+    </article>
+  </section>
+
+  <section id="models" class="block">
+    <h2>Models: different ways to go around</h2>
+    <p class="lead">The phases tell you <em>what</em> work to do. A model tells you <em>in what order and how often</em>. Each bar below shows the same 12 weeks. Yellow marks the moments when users get something they can use.</p>
+
+    <article class="model">
+      <div><h3>Waterfall</h3><p>Finish one phase completely, then start the next. Like water, it only flows down.</p></div>
+      <div>
+        <div class="scroll" tabindex="0" role="group" aria-label="Waterfall timeline"><div class="bar"><span class="s1">Plan</span><span class="s2">Analyse</span><span class="s2">Design</span><span class="s4">Build</span><span class="s2">Test</span><span class="s1 ship">Use</span></div></div>
+        <p><strong>Good when</strong> the requirements are fixed and well understood.</p>
+        <p><strong>Be careful:</strong> users see nothing until the end, so a wrong guess in week 2 may be found in week 12.</p>
+      </div>
+    </article>
+
+    <article class="model">
+      <div><h3>Agile</h3><p>Go around the whole cycle many times in short rounds. Each round adds something small that works. In <strong>Scrum</strong>, a popular way to do Agile, a round is called a <strong>sprint</strong>.</p></div>
+      <div>
+        <div class="scroll" tabindex="0" role="group" aria-label="Agile timeline"><div class="bar"><span class="s3">Sprint 1: send messages</span><span class="s1 ship">Use</span><span class="s3">Sprint 2: subject chats</span><span class="s1 ship">Use</span><span class="s3">Sprint 3: edit messages</span><span class="s1 ship">Use</span></div></div>
+        <p><strong>Good when</strong> you expect to learn and change as you go. Many app teams work this way.</p>
+        <p><strong>Be careful:</strong> Agile doesn't mean "no plan". You plan a little, often.</p>
+      </div>
+    </article>
+
+    <article class="model">
+      <div><h3>V-model</h3><p>Waterfall with testing planned from the start. Each early phase has a matching test, written at the same time.</p></div>
+      <div>
+        <div class="scroll" tabindex="0" role="group" aria-label="V-model pairs"><table>
+          <thead><tr><th>When you write</th><th>You also prepare</th></tr></thead>
+          <tbody>
+            <tr><td>Requirements</td><td>Acceptance tests</td></tr>
+            <tr><td>Overall system design</td><td>System and integration tests</td></tr>
+            <tr><td>Design of each part</td><td>Unit tests</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:1rem"><strong>Good when</strong> a failure could hurt someone, as in medical devices or cars.</p>
+      </div>
+    </article>
+
+    <article class="model">
+      <div><h3>Spiral</h3><p>Go around in loops, and begin every loop by asking, "What is the biggest risk right now?" Then deal with that first.</p></div>
+      <div>
+        <div class="scroll" tabindex="0" role="group" aria-label="Spiral timeline"><div class="bar"><span class="s2">Loop 1: paper test</span><span class="s3">Loop 2: rough prototype</span><span class="s4">Loop 3: working version</span><span class="s2">Loop 4: final</span><span class="s1 ship">Use</span></div></div>
+        <p><strong>Good when</strong> the project is large, expensive and uncertain.</p>
+        <p><strong>Be careful:</strong> it is too heavy for most small projects.</p>
+      </div>
+    </article>
+
+    <p class="advice"><strong>Which one should you use?</strong> For a class project, use short Agile rounds of one week. Write one page of requirements first, then finish one feature each week.</p>
+
+    <h3 style="margin-top:3.5rem">Who does what in a real team</h3>
+    <div class="panel scroll" tabindex="0" role="group" aria-label="Team roles">
+      <table>
+        <thead><tr><th>Role</th><th>Main question they ask</th><th>Busiest in</th></tr></thead>
+        <tbody>
+          <tr><td>Project manager</td><td>Are we on time, and is anyone stuck?</td><td>Plan, and all the way through</td></tr>
+          <tr><td>Business analyst or product owner</td><td>What do users really need?</td><td>Plan, Analyse</td></tr>
+          <tr><td>UI/UX designer</td><td>Will people understand this screen?</td><td>Design</td></tr>
+          <tr><td>Developer</td><td>What is the simplest code that works?</td><td>Design, Build, Maintain</td></tr>
+          <tr><td>Tester (QA)</td><td>How can I break it?</td><td>Test</td></tr>
+          <tr><td>DevOps engineer</td><td>Can we release it safely, again and again?</td><td>Release, Maintain</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead">Working alone? Then you play every role. Try to play them one at a time.</p>
+  </section>
+
+  <section id="project" class="block">
+    <h2>Use it on your own project</h2>
+    <p class="lead">Here is a four-week plan for a small app. Change the days to fit your deadline, but keep the order.</p>
+    <div class="plan">
+      <div class="panel scroll">
+        <table>
+          <thead><tr><th>When</th><th>What to do</th><th>What to show</th></tr></thead>
+          <tbody>
+            <tr><td>Week&nbsp;1, first half</td><td>Plan. Talk to two people who have the problem.</td><td>Half-page plan</td></tr>
+            <tr><td>Week&nbsp;1, second half</td><td>Write 5 to 8 requirements. Sketch each screen.</td><td>List and sketches</td></tr>
+            <tr><td>Week&nbsp;2</td><td>Build and test the most important feature.</td><td>One feature that works</td></tr>
+            <tr><td>Week&nbsp;3</td><td>Build and test the next two features.</td><td>App a friend can try</td></tr>
+            <tr><td>Week&nbsp;4, first half</td><td>Watch three people use it. Fix the worst problems.</td><td>Test table</td></tr>
+            <tr><td>Week&nbsp;4, second half</td><td>Release it. Write down ideas for version 2.</td><td>Finished app and notes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Before you hand it in</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>I can say what problem it solves in one sentence.</span></label></li>
+          <li><label><input type="checkbox"><span>Every requirement can be checked with yes or no.</span></label></li>
+          <li><label><input type="checkbox"><span>I have a sketch of every screen.</span></label></li>
+          <li><label><input type="checkbox"><span>My code is in Git with clear messages.</span></label></li>
+          <li><label><input type="checkbox"><span>I tested the edges, not only the middle.</span></label></li>
+          <li><label><input type="checkbox"><span>Someone else used it without my help.</span></label></li>
+          <li><label><input type="checkbox"><span>I wrote down what I would do next.</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="block">
+    <h2>Test yourself</h2>
+    <p class="lead">Decide on your answer first, then select the question to check it.</p>
+    <div class="quiz">
+      <details><summary>Your team is drawing screens on paper. Which phase is this?</summary><p><strong>Design.</strong> You are deciding how the app will look and flow before you write code.</p></details>
+      <details><summary>"The app must be fast." What is wrong with this requirement?</summary><p><strong>You can't check it.</strong> Fast for whom? A better version is "A chat opens in under 2 seconds on school Wi-Fi."</p></details>
+      <details><summary>Is "only class members can read the chat" functional or non-functional?</summary><p><strong>Usually non-functional,</strong> because it is about security, which describes how safe the app is. The feature behind it, "a member can read the chat", is functional. Some teachers sort access rules differently, so be ready to explain your reason.</p></details>
+      <details><summary>An app breaks after a phone update, so you change the code. Which kind of maintenance is that?</summary><p><strong>Adaptive.</strong> Your code didn't have a bug before. The world around it changed, and you adapted.</p></details>
+      <details><summary>A message can have 1 to 500 characters. Which lengths should you test?</summary><p><strong>At least 0, 1, 500 and 501.</strong> These are the edges: empty, the shortest message, the longest allowed message, and one character too many.</p></details>
+      <details><summary>A customer says, "I'll know what I want when I see it." Waterfall or Agile?</summary><p><strong>Agile.</strong> Show something small early, listen, and adjust. With Waterfall, they would first see it at the end.</p></details>
+      <details><summary>Your app is released and nobody has complained. Is the SDLC finished?</summary><p><strong>No.</strong> You are in the maintain phase. Ask people how it is going, because many users quietly stop using an app instead of complaining. The cycle ends only when the software is retired.</p></details>
+    </div>
+  </section>
+
+  <section id="words" class="block">
+    <h2>Word list</h2>
+    <dl class="words">
+      <div><dt>Beta</dt><dd>An early version given to a small group to find problems.</dd></div>
+      <div><dt>Bug</dt><dd>When software does something different from what it should do.</dd></div>
+      <div><dt>Commit</dt><dd>A saved step in Git, with a message saying what changed.</dd></div>
+      <div><dt>Deployment</dt><dd>Putting software where its users can reach it.</dd></div>
+      <div><dt>Feasibility</dt><dd>Whether a project is possible with your time, money and skills.</dd></div>
+      <div><dt>Hotfix</dt><dd>A small, urgent update that repairs a serious problem.</dd></div>
+      <div><dt>Production</dt><dd>The live version that real people use.</dd></div>
+      <div><dt>Prototype</dt><dd>A quick, rough version made to learn something.</dd></div>
+      <div><dt>Requirement</dt><dd>One clear statement of what the software must do or be.</dd></div>
+      <div><dt>Rollback</dt><dd>Going back to the previous version when a release goes wrong.</dd></div>
+      <div><dt>Scope</dt><dd>What is included in the project, and what is not.</dd></div>
+      <div><dt>Sprint</dt><dd>A short, fixed period of work in Scrum, often one or two weeks.</dd></div>
+      <div><dt>SRS</dt><dd>Software requirements specification: the document that holds all requirements.</dd></div>
+      <div><dt>Stakeholder</dt><dd>Anyone affected by the project, such as users, owners and teachers.</dd></div>
+      <div><dt>User story</dt><dd>A need written as "As a…, I want…, so that…".</dd></div>
+      <div><dt>Wireframe</dt><dd>A simple sketch of a screen, without colours or details.</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Start today with one sentence</h2>
+    <p style="margin-top:1rem">Finish this on paper: "___ wastes time every day because ___." You have just begun phase 1.</p>
+    <p><a href="#plan">Go back to phase 1</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

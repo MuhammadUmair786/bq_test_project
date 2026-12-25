@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to write a project proposal</title>
+<style>
+  /* Three voices: the guide (Trebuchet), the student's proposal (Georgia), the teacher's pen (handwriting). */
+  :root {
+    --ink: #17264d;
+    --soft: #4a587c;
+    --desk: #e6ecf5;
+    --paper: #ffffff;
+    --rule: #bccbe3;
+    --red: #bd1a2b;
+    --green: #17693f;
+    --marker: #ffe873;
+    --guide: "Trebuchet MS", "Segoe UI", Ubuntu, sans-serif;
+    --doc: Georgia, "Times New Roman", serif;
+    --pen: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; color-scheme: light; }
+  body { margin: 0; background: var(--desk); color: var(--ink); font: 1.125rem/1.55 var(--guide); }
+  a { color: inherit; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  h1, h2, h3, h4, p, ul, ol { margin: 0; }
+  h1, h2 { line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+  h1 { font-size: clamp(2.3rem, 5.5vw, 3.9rem); }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+  h3 { font-size: 1.45rem; line-height: 1.25; }
+  code { font-family: Consolas, Menlo, monospace; font-size: .9em; overflow-wrap: anywhere; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+  .lead { color: var(--soft); max-width: 62ch; margin-top: .75rem; }
+  main > section { padding-top: 4.5rem; }
+
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 2; background: var(--ink); color: #fff; }
+  nav .wrap { display: flex; gap: 1.5rem; overflow-x: auto; padding-block: .75rem; font-size: 1rem; }
+  nav a { white-space: nowrap; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav a:focus-visible { outline-color: var(--marker); }
+
+  /* Opening */
+  .open { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: center; padding-top: 3.5rem; }
+  .open p { margin-top: 1.1rem; max-width: 46ch; }
+  .sheet { background: var(--paper); border: 1px solid var(--rule); padding: 1.75rem; }
+  .marked { font: 1.15rem/1.5 var(--doc); }
+  .marked h2 { font: bold 1.3rem/1.3 var(--doc); letter-spacing: 0; margin-bottom: 1rem; }
+  .marked p { margin: 0 0 .9rem; max-width: none; }
+  .marked u { text-decoration: underline wavy var(--red) 1.5px; text-underline-offset: .25em; }
+  .pen { font: 1rem/1.45 var(--pen); color: var(--red); }
+  .marked .pen { display: block; margin-top: .2rem; }
+  .marked .verdict { display: inline-block; margin-top: .5rem; border: 3px solid var(--red); padding: .1rem .8rem; transform: rotate(-3deg); font-size: 1.2rem; }
+
+  /* The seven parts */
+  .parts { list-style: none; padding: 0; margin-top: 2rem; }
+  .parts > li { display: grid; grid-template-columns: 17rem 1fr; gap: 1rem 2.5rem; padding: 2rem 0; border-top: 2px solid var(--ink); }
+  .parts h3 + p { color: var(--soft); margin-top: .5rem; font-size: 1.05rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1.5fr; background: var(--paper); border: 1px solid var(--rule); }
+  .pair > div { padding: 1.1rem 1.25rem; font-family: var(--doc); min-width: 0; }
+  .pair > div + div { border-left: 1px solid var(--rule); }
+  .pair h4 { font: bold 1rem/1.4 var(--guide); margin-bottom: .4rem; }
+  .pair.stack { grid-template-columns: minmax(0, 1fr); }
+  .pair.stack > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .weak h4 { color: var(--red); }
+  .strong h4 { color: var(--green); }
+  .pair p + p, .pair ul + p, .pair ol + p { margin-top: .6rem; }
+  .pair ul, .pair ol { padding-left: 1.3rem; }
+  .test { margin-top: .9rem; }
+  .test b { background: var(--marker); padding: 0 .3em; }
+
+  /* Phone sketches */
+  .phones { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; font: .82rem/1.35 var(--guide); }
+  .phone { width: 8.4rem; height: 12.4rem; border: 2px solid var(--ink); border-radius: 1rem; padding: .7rem .6rem; display: flex; flex-direction: column; gap: .4rem; background: #fff; }
+  .phone b { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+  .phone span { display: flex; justify-content: space-between; }
+  .phone .box { border: 1px solid var(--soft); border-radius: .25rem; padding: .2rem .35rem; }
+  .phone .btn { margin-top: auto; justify-content: center; background: var(--ink); color: #fff; border-radius: .35rem; padding: .3rem; }
+  .phones + p { margin-top: .9rem; }
+  .go { font-size: 1.3rem; }
+
+  /* Tables */
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .9rem .55rem 0; border-bottom: 1px solid var(--rule); }
+  .sheet table { font-size: 1.05rem; }
+
+  .two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; margin-top: 2rem; align-items: start; }
+  .two h3 { margin-bottom: .75rem; }
+  .cuts { padding-left: 1.2rem; }
+  .ideas { margin-top: 1.25rem; max-width: 70ch; }
+  .cuts li + li { margin-top: .6rem; }
+
+  /* Checklist and template */
+  .check { list-style: none; padding: 0; }
+  .check label { display: flex; gap: .75rem; padding: .5rem 0; cursor: pointer; }
+  .check input { width: 1.25rem; height: 1.25rem; margin: .25rem 0 0; accent-color: var(--green); flex: none; }
+  .check input:checked + span { color: var(--soft); text-decoration: line-through; }
+  pre { margin: 0; background: var(--paper); border: 1px solid var(--rule); padding: 1.25rem; font: .95rem/1.5 Consolas, Menlo, monospace; white-space: pre-wrap; -webkit-user-select: all; user-select: all; }
+
+  /* Full examples: proposal on the left, teacher's notes in the margin */
+  .ex { margin-top: 3rem; }
+  .ex-intro { color: var(--soft); margin: .4rem 0 1.25rem; max-width: 65ch; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem; }
+  .row > .p { background: var(--paper); border: solid var(--rule); border-width: 0 1px; padding: .8rem 2rem; font-family: var(--doc); }
+  .row:first-of-type > .p { border-top-width: 1px; padding-top: 2rem; }
+  .row:last-of-type > .p { border-bottom-width: 1px; padding-bottom: 2rem; }
+  .row h4 { font: bold 1.12rem/1.4 var(--doc); margin-bottom: .25rem; }
+  .row h4.title { font-size: 1.7rem; line-height: 1.2; }
+  .row .p p + p, .row .p ul + p, .row .p ol + p { margin-top: .5rem; }
+  .row ul, .row ol { padding-left: 1.4rem; }
+  .row .pen { color: var(--green); padding-top: .9rem; }
+
+  footer { margin-top: 5rem; padding: 2rem 0; background: var(--ink); color: #fff; }
+
+  @media (max-width: 860px) {
+    .open, .two, .parts > li { grid-template-columns: minmax(0, 1fr); }
+    .open { gap: 2rem; padding-top: 2.5rem; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .row > .p { padding-inline: 1.25rem; }
+    .row > .pen { background: var(--paper); border: solid var(--rule); border-width: 0 1px; padding: 0 1.25rem .8rem; }
+    .row:last-of-type > .p { border-bottom-width: 0; padding-bottom: .8rem; }
+    .row:last-of-type > .pen { border-bottom-width: 1px; padding-bottom: 1.5rem; }
+  }
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: minmax(0, 1fr); }
+    .pair > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+    .go { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    nav { display: none; }
+    .pair, .row, .sheet { break-inside: avoid; }
+    .ex { break-before: page; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Guide sections">
+  <div class="wrap">
+    <a href="#idea">Find an idea</a>
+    <a href="#parts">The seven parts</a>
+    <a href="#size">Right size</a>
+    <a href="#submit">Check and submit</a>
+    <a href="#examples">Full examples</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="open">
+    <div>
+      <h1>Write the plan before you write the app</h1>
+      <p>A proposal is one or two pages that explain what you will build, who it is for, and how you will finish it on time.</p>
+      <p>Your teacher reads it and either approves it or asks for changes. Fixing a sentence takes a minute. Fixing a half-built app takes a week.</p>
+      <p><strong>The main rule:</strong> a stranger should be able to sketch your app after reading it once.</p>
+    </div>
+    <div class="sheet marked">
+      <h2>Proposal: Shop App</h2>
+      <p>My app is <u>a very useful app for shops</u>. <span class="pen">Useful for what? Which problem?</span></p>
+      <p>It is <u>for everyone</u>. <span class="pen">Name one real person who needs it.</span></p>
+      <p>It will have <u>login, chat, payments, maps and AI</u>. <span class="pen">Five big projects in three weeks?</span></p>
+      <p>I will <u>make it in Flutter</u>. <span class="pen">We all will. Where is the data saved?</span></p>
+      <span class="pen verdict">Please rewrite</span>
+    </div>
+  </header>
+
+  <section id="idea">
+    <h2>No idea yet? Start with a problem</h2>
+    <p class="lead">Do not search for “app ideas”. Look at the people around you and answer these questions. Any answer can become a project.</p>
+    <ul class="cuts ideas">
+      <li><strong>What does someone still write on paper?</strong> Shop credit, attendance, a tailor’s measurements.</li>
+      <li><strong>What gets lost in WhatsApp groups?</strong> Homework, events, urgent requests.</li>
+      <li><strong>What do people check or calculate again and again?</strong> Prayer times, shared bills, bus fares.</li>
+    </ul>
+  </section>
+
+  <section id="parts">
+    <h2>The seven parts of a proposal</h2>
+    <p class="lead">Write them in this order, because each part depends on the one before it. Here we fix the shop proposal above, one part at a time. It becomes an app called Udhaar Khata.</p>
+
+    <ol class="parts">
+      <li>
+        <div>
+          <h3>1. Title and one-line idea</h3>
+          <p>The name, the team, and one sentence: who uses it and what they do with it.</p>
+        </div>
+        <div>
+          <div class="pair">
+            <div class="weak"><h4>Weak</h4><p>Shop App. A modern and useful app for shops.</p></div>
+            <div class="strong"><h4>Strong</h4><p>Udhaar Khata. A shopkeeper records what each customer owes and sees the total at any time.</p></div>
+          </div>
+          <p class="test"><b>Test it</b> Read the line to a friend. Can they tell you what the app does?</p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>2. Problem and user</h3>
+          <p>One specific person, what goes wrong today, and what it costs them. Do not mention your app yet.</p>
+        </div>
+        <div>
+          <div class="pair">
+            <div class="weak"><h4>Weak</h4><p>Nowadays everything is digital, so shops also need an app.</p></div>
+            <div class="strong"><h4>Strong</h4><p>Small shopkeepers write credit in a paper register. Pages tear, totals are added by hand, and customers argue about the amount. The shopkeeper loses money and time.</p></div>
+          </div>
+          <p class="test"><b>Test it</b> Do you know someone with this problem? Ask them about it before you write.</p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>3. Features and limits</h3>
+          <p>Four to six things the user can do, each starting with a verb. Then list what you will not build.</p>
+        </div>
+        <div>
+          <div class="pair">
+            <div class="weak"><h4>Weak</h4><p>Login, dashboard, chat, payments, maps, AI, and many more.</p></div>
+            <div class="strong"><h4>Strong</h4>
+              <ol><li>Add a customer (name, phone)</li><li>Add a credit or payment entry</li><li>See each customer’s balance</li><li>See the total owed to the shop</li><li>Delete a wrong entry</li></ol>
+              <p>Not included: login, online payment, SMS reminders.</p></div>
+          </div>
+          <p class="test"><b>Test it</b> Remove one feature. If the app still solves the problem, that feature was extra.</p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>4. Screens and flow</h3>
+          <p>Name every screen, say what the user does there, and show how they move between them. A photo of a pencil sketch is fine.</p>
+        </div>
+        <div>
+          <div class="pair stack">
+            <div class="weak"><h4>Weak</h4><p>The app will have a beautiful and user-friendly design.</p></div>
+            <div class="strong"><h4>Strong</h4>
+              <div class="phones" role="img" aria-label="Screen sketches: customer list, then customer detail, then add entry">
+                <div class="phone"><b>Customers</b><span>Total <strong>4,300</strong></span><span>Ahmed <i>1,500</i></span><span>Sana <i>2,800</i></span><span class="btn">Add customer</span></div>
+                <div class="go">→</div>
+                <div class="phone"><b>Ahmed</b><span>Balance <strong>1,500</strong></span><span>Credit <i>2,000</i></span><span>Paid <i>500</i></span><span class="btn">Add entry</span></div>
+                <div class="go">→</div>
+                <div class="phone"><b>Add entry</b><span class="box">Amount</span><span class="box">Credit or paid</span><span class="box">Note</span><span class="btn">Save</span></div>
+              </div>
+              <p>“Add customer” opens a fourth screen: a form with name and phone. On the detail screen, a long press on an entry deletes it.</p></div>
+          </div>
+          <p class="test"><b>Test it</b> Point to the screen where each feature happens. A feature with no screen is not planned.</p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>5. Data and tools</h3>
+          <p>What you save, its fields, where it lives, and which Flutter tools you will use, with a reason.</p>
+        </div>
+        <div>
+          <div class="pair">
+            <div class="weak"><h4>Weak</h4><p>I will use Flutter, Dart and a database.</p></div>
+            <div class="strong"><h4>Strong</h4>
+              <p>Customer: <code>id, name, phone</code><br>Entry: <code>customerId, amount, type, note, date</code></p>
+              <p>Saved on the phone with SharedPreferences, because one shopkeeper uses one phone and may be offline. Provider, because the list and detail screens share the same balance.</p></div>
+          </div>
+          <p class="test"><b>Test it</b> Look at each screen. Is every value on it saved in a field, or calculated from one?</p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>6. Timeline</h3>
+          <p>One result per week that you can show on a phone. Keep the last days for testing.</p>
+        </div>
+        <div>
+          <div class="pair">
+            <div class="weak"><h4>Weak</h4><p>Week 1: learning. Week 2: coding. Week 3: finish.</p></div>
+            <div class="strong"><h4>Strong</h4>
+              <p>Week 1: all four screens open, with fake data.</p>
+              <p>Week 2: customers and entries are saved, and balances are correct.</p>
+              <p>Week 3: delete, form errors, empty list message, testing, demo.</p></div>
+          </div>
+          <p class="test"><b>Test it</b> Can you show each week’s result to the class? “Learning” cannot be shown.</p>
+        </div>
+      </li>
+
+      <li>
+        <div>
+          <h3>7. Done when</h3>
+          <p>Three or four checks that anyone can answer with yes or no. These are also your demo script.</p>
+        </div>
+        <div>
+          <div class="pair">
+            <div class="weak"><h4>Weak</h4><p>The app works properly and users like it.</p></div>
+            <div class="strong"><h4>Strong</h4>
+              <ul><li>I add 2,000 credit and 500 paid, and the balance shows 1,500.</li><li>I close and reopen the app, and the data is still there.</li><li>I save an empty amount, and I see an error.</li></ul></div>
+          </div>
+          <p class="test"><b>Test it</b> Give the list to a classmate. Can they check your app without asking you anything?</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="size">
+    <h2>Choose the right size</h2>
+    <p class="lead">Your project should use what we practised in class. Every project needs screens, navigation, and a form or list. Then choose where your data lives.</p>
+    <div class="two">
+      <div class="sheet scroll">
+        <h3>Where should the data live?</h3>
+        <table>
+          <thead><tr><th>Your app needs</th><th>Use</th><th>Lesson</th></tr></thead>
+          <tbody>
+            <tr><td>One user, one phone, works offline</td><td>Local storage</td><td><a href="https://github.com/MuhammadUmair786/bq_test_project/tree/master/lib/09_local_storage">09</a></td></tr>
+            <tr><td>Live information from the internet</td><td>REST API</td><td><a href="https://github.com/MuhammadUmair786/bq_test_project/tree/master/lib/12_api_integration">12</a></td></tr>
+            <tr><td>Accounts, or data shared between users</td><td>Firebase</td><td><a href="https://github.com/MuhammadUmair786/bq_test_project/tree/master/lib/13_firebase">13</a></td></tr>
+          </tbody>
+        </table>
+        <p class="test">For state, use <code>setState</code> when one screen owns the data (<a href="https://github.com/MuhammadUmair786/bq_test_project/tree/master/lib/10_setstate_mini_app">lesson 10</a>) and Provider when several screens share it (<a href="https://github.com/MuhammadUmair786/bq_test_project/tree/master/lib/11_provider">lesson 11</a>).</p>
+      </div>
+      <div>
+        <h3>Too big or too small?</h3>
+        <ul class="cuts">
+          <li><strong>More than six features:</strong> keep the ones the problem needs. Move the rest to “Not included”.</li>
+          <li><strong>Two types of user,</strong> such as buyer and seller: build one side only.</li>
+          <li><strong>Chat, payments or live maps:</strong> each is a project by itself. Leave them out.</li>
+          <li><strong>One screen that saves nothing:</strong> too small. Add saved data or a second task for the user.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="submit">
+    <h2>Check it, then submit it</h2>
+    <p class="lead">Copy the template into a file named <code>proposal_yourname.md</code> and fill it in. Submit it when you can tick every box.</p>
+    <div class="two">
+      <div>
+        <h3>Template (click to select it all, then copy)</h3>
+<pre># App name
+One-line idea:
+Team (name, role):
+
+## Problem and user
+Who has the problem:
+What goes wrong today:
+What it costs them:
+
+## Features
+1.
+2.
+3.
+4.
+Not included:
+
+## Screens and flow
+- Screen name: what the user does here
+Flow: Screen A -> Screen B -> Screen C
+
+## Data and tools
+What is saved, with fields:
+Where it lives, and why:
+State (setState or Provider), and why:
+Extra packages:
+
+## Timeline
+Week 1:
+Week 2:
+Week 3:
+
+## Done when
+-
+-
+-</pre>
+      </div>
+      <div>
+        <h3>Before you submit</h3>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>The idea fits in one sentence</span></label></li>
+          <li><label><input type="checkbox"><span>I named a specific user, not “everyone”</span></label></li>
+          <li><label><input type="checkbox"><span>I have four to six features, each starting with a verb</span></label></li>
+          <li><label><input type="checkbox"><span>I wrote what is not included</span></label></li>
+          <li><label><input type="checkbox"><span>Every feature has a screen</span></label></li>
+          <li><label><input type="checkbox"><span>I listed the data fields and where they are saved</span></label></li>
+          <li><label><input type="checkbox"><span>Each week ends with something I can show</span></label></li>
+          <li><label><input type="checkbox"><span>Every “done when” line is a yes or no check</span></label></li>
+          <li><label><input type="checkbox"><span>A classmate read it and could sketch my app</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <h2>Three full examples</h2>
+    <p class="lead">These are sample proposals written for this course, one for each type of data. The green notes explain why each part works. Copy the structure, not the idea.</p>
+
+    <article class="ex">
+      <h3>Example 1: local storage</h3>
+      <p class="ex-intro">The shop proposal from the top of this page, after all seven fixes.</p>
+      <div class="row"><div class="p"><h4 class="title">Udhaar Khata</h4><p>A shopkeeper records what each customer owes and sees the total at any time.</p><p>Team: Bilal (screens and forms), Hina (storage and Provider)</p></div><p class="pen">User and action in one line. Each member owns something.</p></div>
+      <div class="row"><div class="p"><h4>Problem and user</h4><p>Small shopkeepers write credit in a paper register. Pages tear, totals are added by hand, and customers argue about the amount. The shopkeeper loses money and time.</p></div><p class="pen">A real person with a real cost. The app is not mentioned yet.</p></div>
+      <div class="row"><div class="p"><h4>Features</h4><ol><li>Add a customer (name, phone)</li><li>Add a credit or payment entry</li><li>See each customer’s balance</li><li>See the total owed to the shop</li><li>Delete a wrong entry</li></ol><p>Not included: login, online payment, SMS reminders, backup.</p></div><p class="pen">Five verbs. The limits stop the project from growing later.</p></div>
+      <div class="row"><div class="p"><h4>Screens and flow</h4><ul><li>Customers: see the total, all customers and balances</li><li>Customer detail: see entries, delete an entry</li><li>Add customer: form</li><li>Add entry: form with amount, type and note</li></ul><p>Flow: Customers → Customer detail → Add entry → back to detail. Add customer opens from Customers.</p></div><p class="pen">All five features have a screen.</p></div>
+      <div class="row"><div class="p"><h4>Data and tools</h4><p>Customer: <code>id, name, phone</code><br>Entry: <code>customerId, amount, type, note, date</code></p><p>SharedPreferences, saved as JSON text, because one person uses one phone and may be offline. Provider, because the list and detail screens share the same balance.</p></div><p class="pen">Balance is calculated, not saved, so it can never disagree with the entries.</p></div>
+      <div class="row"><div class="p"><h4>Timeline</h4><p>Week 1: all screens open, with fake data.<br>Week 2: customers and entries are saved, balances are correct.<br>Week 3: delete, form errors, empty list message, testing, demo.</p></div><p class="pen">Something to show every week.</p></div>
+      <div class="row"><div class="p"><h4>Done when</h4><ul><li>I add 2,000 credit and 500 paid, and the balance shows 1,500.</li><li>I close and reopen the app, and the data is still there.</li><li>I save an empty amount, and I see an error.</li></ul></div><p class="pen">Exact numbers make it easy to check.</p></div>
+    </article>
+
+    <article class="ex">
+      <h3>Example 2: REST API</h3>
+      <p class="ex-intro">A small app done carefully. The planning is in the details: loading, errors and no internet.</p>
+      <div class="row"><div class="p"><h4 class="title">Namaz Times</h4><p>A traveller picks a city and sees today’s prayer times, with the next prayer highlighted.</p><p>Team: Usman (individual project)</p></div><p class="pen">I can already picture the main screen.</p></div>
+      <div class="row"><div class="p"><h4>Problem and user</h4><p>People who travel between cities for work often have only their home city’s printed timetable. Times differ between cities, so they search the web several times a day and open pages full of ads.</p></div><p class="pen">“People who travel for work” is much better than “all Muslims”.</p></div>
+      <div class="row"><div class="p"><h4>Features</h4><ol><li>Pick a city from a list of ten Pakistani cities</li><li>See today’s five prayer times</li><li>See the next prayer highlighted</li><li>Open the app with the last city already selected</li><li>Retry when the internet fails</li></ol><p>Not included: azan sound, notifications, qibla, GPS location.</p></div><p class="pen">A fixed list of cities avoids GPS permissions. A smart cut.</p></div>
+      <div class="row"><div class="p"><h4>Screens and flow</h4><ul><li>Today: city name, five times, retry button on error</li><li>Choose city: list with the current city ticked</li></ul><p>Flow: Today → Choose city → back to Today with new times.</p></div><p class="pen">Two screens are enough when both have real work to do.</p></div>
+      <div class="row"><div class="p"><h4>Data and tools</h4><p>GET <code>https://api.aladhan.com/v1/timingsByCity?city=Lahore&amp;country=Pakistan</code></p><p>Fields used: <code>Fajr, Dhuhr, Asr, Maghrib, Isha</code>. I opened the link in a browser and it returns data without a key.</p><p>FutureBuilder for loading, data and error. SharedPreferences for the last city. setState, because only one screen shows the times.</p></div><p class="pen">Tested the API before proposing it. Always do this!</p></div>
+      <div class="row"><div class="p"><h4>Timeline</h4><p>Week 1: both screens with fixed times.<br>Week 2: real times from the API, with loading and error states.<br>Week 3: highlight next prayer, remember city, testing, demo.</p></div><p class="pen">Fake data first, so the API cannot block the screens.</p></div>
+      <div class="row"><div class="p"><h4>Done when</h4><ul><li>I change Lahore to Karachi, and the times change.</li><li>I turn off the internet, and I see a message and a retry button.</li><li>I reopen the app, and my last city is selected.</li></ul></div><p class="pen">This checks the failure, not only the success.</p></div>
+    </article>
+
+    <article class="ex">
+      <h3>Example 3: Firebase</h3>
+      <p class="ex-intro">The largest of the three. It needs Firebase because many users share the same data.</p>
+      <div class="row"><div class="p"><h4 class="title">Blood Donor List</h4><p>Students register as blood donors, and any logged-in student can find a matching donor and call them.</p><p>Team: Ayesha (login and profile), Hamza (donor list and filter)</p></div><p class="pen">Work is divided by feature, so both can start on day one.</p></div>
+      <div class="row"><div class="p"><h4>Problem and user</h4><p>When a student’s family needs blood, they post in WhatsApp groups. The message gets buried, and people reply with the wrong blood group. The family loses hours when time matters most.</p></div><p class="pen">Clear and serious. I understand why this matters.</p></div>
+      <div class="row"><div class="p"><h4>Features</h4><ol><li>Sign up and log in with email</li><li>Create and edit my donor profile</li><li>See the list of available donors</li><li>Filter donors by blood group</li><li>Call a donor from the app</li><li>Mark myself as not available</li></ol><p>Not included: maps, chat, notifications, hospital accounts, medical checks.</p></div><p class="pen">Six is the maximum. No chat, because a phone call already does the job.</p></div>
+      <div class="row"><div class="p"><h4>Screens and flow</h4><ul><li>Login and Sign up: email and password</li><li>Donors: list with a blood group filter</li><li>Donor detail: name, group, city, call button</li><li>My profile: edit details, available switch, log out</li></ul><p>Flow: Login → Donors → Donor detail → phone dialler. My profile opens from Donors.</p></div><p class="pen">Even the last step, the dialler, is in the flow.</p></div>
+      <div class="row"><div class="p"><h4>Data and tools</h4><p>Donor: <code>userId, name, bloodGroup, city, phone, available</code></p><p>Firebase Auth and Firestore, because all users share one list. StreamBuilder, so the list updates by itself. Extra package: <code>url_launcher</code>, to open the dialler.</p><p>Privacy: only logged-in users can see phone numbers, and users can edit only their own profile. We will set this in Firestore rules.</p></div><p class="pen">Phone numbers are personal data. Good that you planned for it.</p></div>
+      <div class="row"><div class="p"><h4>Timeline</h4><p>Week 1: login and sign up work, other screens have fake data.<br>Week 2: profiles are saved, and the donor list comes from Firestore.<br>Week 3: filter, call button, rules, testing on two phones, demo.</p></div><p class="pen">Firebase setup is in week 1, so problems show up early.</p></div>
+      <div class="row"><div class="p"><h4>Done when</h4><ul><li>I register on phone A, and I appear in the list on phone B.</li><li>I filter by O+, and only O+ donors remain.</li><li>I mark myself not available, and I disappear from the list.</li><li>I tap Call, and the dialler opens with the right number.</li></ul></div><p class="pen">Two phones prove the data is really shared. Approved!</p></div>
+    </article>
+  </section>
+</main>
+
+<footer><div class="wrap">Next step: pick one problem you have seen yourself, and <a href="#submit">fill in the template</a>.</div></footer>
+
+</body>
+</html>
